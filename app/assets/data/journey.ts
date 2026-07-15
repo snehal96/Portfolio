@@ -18,8 +18,8 @@ export const journeyChapters: JourneyChapter[] = [
     side: 'left',
     kicker: 'Frontend Engineering',
     title: 'Interfaces engineered to production polish',
-    body: 'Expert-level Nuxt, Vue, and TypeScript with Tailwind-native design systems. This page — a preloaded canvas sequence scrubbed by GSAP — is the level of detail I bring to every surface I ship.',
-    chips: ['Nuxt 4 · Vue 3 · TypeScript', 'Tailwind design systems', '6 live products'],
+    body: 'Expert-level Vue, Nuxt, React, and TypeScript with Tailwind-native design systems. This page — a preloaded canvas sequence scrubbed by GSAP — is the level of detail I bring to every surface I ship.',
+    chips: ['Vue 3 · Nuxt · React · TS', 'SSR & Web Vitals', '6 live products'],
     range: { in: 0.06, out: 0.22 },
   },
   {
@@ -41,14 +41,12 @@ export const journeyChapters: JourneyChapter[] = [
     range: { in: 0.46, out: 0.62 },
   },
   {
-    // TODO(snehal): replace with your real roles, companies, and dates.
-    // This chapter is placeholder copy — edit the three chips + body below.
     id: 'career',
     side: 'right',
     kicker: 'The Road Here',
-    title: 'A career built on shipping',
-    body: 'Product engineering across startups and independent builds — owning design systems, AI features, and delivery from architecture to deploy. (Timeline placeholder: add your real roles here.)',
-    chips: ['Your Role — Company · 20XX–Now', 'Your Role — Company · 20XX–20XX', 'Your Role — Company · 20XX–20XX'],
+    title: '7+ years, from banking workflows to 5M requests a day',
+    body: 'Started building no-code banking platforms at Volante, moved through SaaS dashboards at BeautifulCode, then led revenue-critical commerce surfaces at Blibli.com — now Lead Software Engineer at Tiket, mentoring teams and shipping with AI-assisted tooling.',
+    chips: ['Lead Engineer · 5-person team', '~5M requests/day · 99.9% uptime', 'Vue 2→3 across 10+ MFEs'],
     range: { in: 0.66, out: 0.78 },
   },
   {

@@ -36,5 +36,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   // pin distances shift when the display font swaps in
   document.fonts?.ready.then(() => ScrollTrigger.refresh())
 
+  // dev-only handle for debugging trigger positions from the console
+  if (import.meta.dev) (window as unknown as Record<string, unknown>).__ST = ScrollTrigger
+
   return { provide: { gsap, ScrollTrigger, lenis } }
 })

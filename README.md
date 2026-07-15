@@ -36,26 +36,26 @@ The placeholder frames are generated procedurally so the site works out of the b
 
 Tips: append *"starts almost still and ends almost still"* (stable pin entry/exit), generate 2–3 seeds and pick the smoothest, and keep the subject centered — portrait phones crop the sides.
 
-**2. Extract exactly 120 frames** (`DUR` = clip length in seconds, e.g. 6 → `fps=20`):
+**2. Extract the frames** (needs ffmpeg on PATH — any build):
 
 ```bash
-ffmpeg -i journey.mp4 -vf "fps=120/DUR,scale=1600:900:force_original_aspect_ratio=increase,crop=1600:900" \
-  -frames:v 120 -c:v libwebp -quality 82 public/sequence/frame_%04d.webp
+npm run extract -- path/to/journey.mp4
 ```
 
-**3. Done.** Frames land in the tracked `public/sequence/` folder and the app picks them up automatically. If you keep a different frame count, update `count` in `sequence.config.mjs` — chapter timings are fractions, so nothing else changes.
+The script decodes every frame via ffmpeg as PNG, samples 120 evenly, and converts them to WebP with sharp. (Going through PNG is deliberate: many ffmpeg builds ship without the libwebp encoder and fail with `Unknown encoder 'libwebp'` — PNG output works everywhere.)
+
+**3. Done.** Frames land in the tracked `public/sequence/` folder and the app picks them up automatically. If you change `count` in `sequence.config.mjs`, chapter timings are fractions, so nothing else changes.
 
 ## Adding your images
 
-- **Project screenshots** → `public/images/projects/<slug>.webp` (e.g. `allernote.webp`) — the home showcase uses them automatically; until a file exists it shows a branded fallback naming the exact path.
-- **Company logos** → `public/images/companies/<id>.webp` per `app/assets/data/experience.ts` — initials tiles show until then.
+- **Project screenshots** → `public/images/projects/<slug>.webp` (e.g. `allernote.webp`) — the book pages use them automatically; until a file exists a branded fallback names the exact path.
+- **Company logos** → `public/images/companies/{tiket,blibli,beautifulcode,volante}.webp` — the timeline shows initials tiles until then.
 
-## TODOs left in code
+## Remaining TODOs
 
-- `app/assets/data/experience.ts` — replace placeholder companies/roles/dates (+ drop logos, above).
-- `app/assets/data/journey.ts` — replace the placeholder `career` chapter with real roles/dates.
-- `app/layouts/default.vue` — real GitHub/LinkedIn URLs (`GITHUB_URL`, `LINKEDIN_URL`); optionally add `public/resume.pdf`.
-- `github-profile/README.md` — copy into your `github.com/<username>/<username>` repo and fill the placeholders (profile README).
+- Drop the images above (everything else is real data from the resume).
+- Optionally add `public/resume.pdf` and link it from the layout footer.
+- `github-profile/README.md` — copy into a repo named `snehal96` for your GitHub profile; fill the portfolio URL once deployed.
 
 ## Production
 

@@ -139,6 +139,11 @@ onMounted(async () => {
       preloaderGone.value = true
       await nextTick()
       buildTimeline()
+      // triggers refresh in CREATION order by default — sections mounted
+      // before this pin (book flip, timeline) would measure their start
+      // while this pin's spacer is reverted and go permanently stale.
+      // sort() switches refresh to document order.
+      ScrollTrigger.sort()
       ScrollTrigger.refresh()
       $lenis?.start()
     },

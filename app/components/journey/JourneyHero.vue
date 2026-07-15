@@ -51,7 +51,7 @@ defineExpose({ el: outerEl, play })
       </p>
 
       <h1 class="mt-8 text-5xl font-extrabold leading-[1.05] tracking-tight text-slate-50 sm:text-7xl xl:text-8xl">
-        Product engineer shipping
+        Lead engineer shipping
         <span
           class="animate-gradient bg-gradient-to-r from-sky-400 via-indigo-400 to-sky-400 bg-[length:200%_auto] bg-clip-text text-transparent"
         >
@@ -61,7 +61,7 @@ defineExpose({ el: outerEl, play })
       </h1>
 
       <p class="mx-auto mt-8 max-w-2xl text-base text-slate-400 sm:text-lg">
-        Nuxt · Vue · TypeScript · LLM pipelines — scroll to walk through the work.
+        Vue · Nuxt · React · TypeScript — 7+ years, surfaces serving ~5M requests a day. Scroll to walk through the work.
       </p>
     </div>
   </div>

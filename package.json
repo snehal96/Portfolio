@@ -6,6 +6,7 @@
     "build": "nuxt build",
     "prebuild": "node scripts/generate-frames.mjs --if-missing",
     "dev": "nuxt dev",
+    "extract": "node scripts/extract-frames.mjs",
     "frames": "node scripts/generate-frames.mjs",
     "generate": "nuxt generate",
     "preview": "nuxt preview",

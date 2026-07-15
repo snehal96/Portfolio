@@ -1,14 +1,21 @@
 [
-  { "name": "Nuxt 4", "icon": "Box", "level": "Expert", "group": "Frontend" },
   { "name": "Vue 3", "icon": "Code2", "level": "Expert", "group": "Frontend" },
+  { "name": "Nuxt", "icon": "Box", "level": "Expert", "group": "Frontend" },
   { "name": "TypeScript", "icon": "FileCode", "level": "Expert", "group": "Languages" },
+  { "name": "React", "icon": "Code2", "level": "Advanced", "group": "Frontend" },
+  { "name": "SSR & Web Vitals", "icon": "Zap", "level": "Expert", "group": "Performance" },
   { "name": "Tailwind CSS", "icon": "Layout", "level": "Expert", "group": "Frontend" },
-  { "name": "AI / LLMs", "icon": "Sparkles", "level": "Advanced", "group": "AI" },
-  { "name": "OpenAI API", "icon": "Cpu", "level": "Advanced", "group": "AI" },
-  { "name": "Vercel", "icon": "Zap", "level": "Advanced", "group": "Platform" },
+  { "name": "LLMs & RAG", "icon": "Sparkles", "level": "Advanced", "group": "AI" },
+  { "name": "AI-assisted dev", "icon": "Cpu", "level": "Advanced", "group": "AI" },
   { "name": "Node.js", "icon": "Server", "level": "Advanced", "group": "Backend" },
-  { "name": "PostgreSQL", "icon": "Database", "level": "Advanced", "group": "Data" },
-  { "name": "Supabase", "icon": "Database", "level": "Advanced", "group": "Data" },
+  { "name": "Python", "icon": "FileCode", "level": "Advanced", "group": "Backend" },
+  { "name": "MongoDB", "icon": "Database", "level": "Advanced", "group": "Data" },
+  { "name": "SQL", "icon": "Database", "level": "Advanced", "group": "Data" },
+  { "name": "Vitest", "icon": "Zap", "level": "Advanced", "group": "Testing" },
+  { "name": "Playwright", "icon": "Zap", "level": "Advanced", "group": "Testing" },
   { "name": "AWS", "icon": "Cloud", "level": "Intermediate", "group": "Platform" },
-  { "name": "Docker", "icon": "Container", "level": "Intermediate", "group": "Platform" }
+  { "name": "GCP", "icon": "Cloud", "level": "Intermediate", "group": "Platform" },
+  { "name": "Docker", "icon": "Container", "level": "Intermediate", "group": "Platform" },
+  { "name": "Kubernetes", "icon": "Container", "level": "Basics", "group": "Platform" },
+  { "name": "Jenkins CI/CD", "icon": "Server", "level": "Advanced", "group": "DevOps" }
 ]

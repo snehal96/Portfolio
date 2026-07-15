@@ -2,10 +2,8 @@
 import { useWindowScroll } from '@vueuse/core'
 import { Menu, X } from 'lucide-vue-next'
 
-// TODO(snehal): add your real profile URLs, and drop a resume.pdf into public/
-// if you want a resume link back in the footer.
-const GITHUB_URL = 'https://github.com/'
-const LINKEDIN_URL = 'https://linkedin.com/'
+const GITHUB_URL = 'https://github.com/snehal96'
+const LINKEDIN_URL = 'https://linkedin.com/in/snehal96'
 const EMAIL = 'snehal.maheshwari14@gmail.com'
 
 const mobileOpen = ref(false)
@@ -58,7 +56,7 @@ function goToSection(hash: string) {
           </div>
           <div class="flex flex-col leading-tight">
             <span class="text-sm font-semibold tracking-tight text-white">Snehal Maheshwari</span>
-            <span class="text-[11px] font-medium text-slate-500">Product Engineer</span>
+            <span class="text-[11px] font-medium text-slate-500">Lead Software Engineer</span>
           </div>
         </NuxtLink>
 

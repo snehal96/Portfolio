@@ -67,7 +67,7 @@ onUnmounted(() => ctx?.revert())
       </div>
 
       <p class="mt-10 text-xs text-slate-500">
-        {{ EMAIL }} · Replies within 1–2 business days · Remote · IST
+        {{ EMAIL }} · Replies within 1–2 business days · Bengaluru, India · Open to remote
       </p>
     </div>
   </section>
