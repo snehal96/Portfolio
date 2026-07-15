@@ -1,5 +1,39 @@
+<script setup lang="ts">
+import { useWindowScroll } from '@vueuse/core'
+import { Menu, X } from 'lucide-vue-next'
+
+// TODO(snehal): add your real profile URLs, and drop a resume.pdf into public/
+// if you want a resume link back in the footer.
+const GITHUB_URL = 'https://github.com/'
+const LINKEDIN_URL = 'https://linkedin.com/'
+const EMAIL = 'snehal.maheshwari14@gmail.com'
+
+const mobileOpen = ref(false)
+const route = useRoute()
+
+// header is transparent over the journey canvas, gains glass after scrolling
+const { y: scrollY } = useWindowScroll()
+const scrolled = computed(() => scrollY.value > 40)
+
+const sectionLinks = [
+  { hash: '#work', label: 'Work' },
+  { hash: '#stack', label: 'Stack' },
+]
+
+function goToSection(hash: string) {
+  mobileOpen.value = false
+  if (route.path === '/') {
+    const { $lenis } = useNuxtApp()
+    if ($lenis) $lenis.scrollTo(hash, { offset: -80 })
+    else document.querySelector(hash)?.scrollIntoView()
+  } else {
+    navigateTo(`/${hash}`)
+  }
+}
+</script>
+
 <template>
-  <div class="min-h-screen bg-slate-50 dark:bg-surface-0 text-slate-900 dark:text-slate-100 selection:bg-sky-500/25 selection:text-white overflow-x-hidden">
+  <div class="min-h-screen overflow-x-hidden bg-surface-0 text-slate-100">
     <Head>
       <Title>Snehal Maheshwari | Product Engineer</Title>
       <Meta
@@ -9,70 +43,55 @@
     </Head>
 
     <header
-      class="fixed top-0 w-full z-50 border-b border-slate-200 dark:border-white/[0.06] bg-white/75 dark:bg-surface-0/75 backdrop-blur-xl supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-surface-0/60"
+      class="fixed top-0 z-50 w-full transition-colors duration-300"
+      :class="scrolled || mobileOpen ? 'border-b border-white/[0.06] bg-surface-0/70 backdrop-blur-xl' : 'border-b border-transparent bg-transparent'"
     >
-      <div class="container mx-auto px-5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
-        <NuxtLink to="/" class="flex items-center gap-3 shrink-0 group">
+      <div class="container mx-auto flex h-14 items-center justify-between gap-4 px-5 sm:h-16 sm:px-6">
+        <NuxtLink to="/" class="group flex shrink-0 items-center gap-3">
           <div
-            class="h-9 w-9 rounded-xl bg-gradient-to-br from-sky-400/10 to-indigo-500/10 dark:from-sky-400/20 dark:to-indigo-500/20 border border-slate-200 dark:border-white/10 flex items-center justify-center text-sm font-bold text-sky-600 dark:text-sky-300 group-hover:border-sky-500/30 transition-colors"
+            class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-sky-400/20 to-indigo-500/20 text-sm font-bold text-sky-300 transition-colors group-hover:border-sky-500/30"
           >
             SM
           </div>
           <div class="flex flex-col leading-tight">
-            <span class="font-semibold text-sm tracking-tight text-slate-900 dark:text-white">Snehal Maheshwari</span>
-            <span class="text-[11px] text-slate-500 font-medium">Product Engineer</span>
+            <span class="text-sm font-semibold tracking-tight text-white">Snehal Maheshwari</span>
+            <span class="text-[11px] font-medium text-slate-500">Product Engineer</span>
           </div>
         </NuxtLink>
 
-        <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-400">
-          <NuxtLink
-            to="/#about"
-            class="px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.04] transition-colors"
+        <nav class="hidden items-center gap-1 text-sm font-medium text-slate-400 md:flex">
+          <button
+            v-for="link in sectionLinks"
+            :key="link.hash"
+            type="button"
+            class="rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.04] hover:text-white"
+            @click="goToSection(link.hash)"
           >
-            About
-          </NuxtLink>
-          <NuxtLink
-            to="/#experience"
-            class="px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.04] transition-colors"
-          >
-            Experience
-          </NuxtLink>
-          <NuxtLink
-            to="/#capabilities"
-            class="px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.04] transition-colors"
-          >
-            Capabilities
-          </NuxtLink>
-          <NuxtLink
-            to="/projects"
-            class="px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.04] transition-colors"
-          >
-            Work
-          </NuxtLink>
-          <NuxtLink
-            to="/#stack"
-            class="px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.04] transition-colors"
-          >
-            Stack
+            {{ link.label }}
+          </button>
+          <NuxtLink to="/projects" class="rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.04] hover:text-white">
+            Projects
           </NuxtLink>
         </nav>
 
         <div class="flex items-center gap-2">
-          <ThemeToggle />
-          <a
-            href="#contact"
-            class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-100 transition-colors"
-          >
-            Get in touch
-          </a>
           <button
             type="button"
-            class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5"
+            class="hidden items-center justify-center rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 p-px sm:inline-flex"
+            @click="goToSection('#contact')"
+          >
+            <span class="rounded-full bg-surface-0 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-surface-2">
+              Get in touch
+            </span>
+          </button>
+          <button
+            type="button"
+            class="rounded-lg border border-white/10 p-2 text-slate-300 hover:bg-white/5 md:hidden"
             aria-label="Open menu"
             @click="mobileOpen = !mobileOpen"
           >
-            <Menu v-if="!mobileOpen" class="w-5 h-5" />
-            <X v-else class="w-5 h-5" />
+            <Menu v-if="!mobileOpen" class="h-5 w-5" />
+            <X v-else class="h-5 w-5" />
           </button>
         </div>
       </div>
@@ -85,87 +104,45 @@
         leave-from-class="opacity-100 translate-y-0"
         leave-to-class="opacity-0 -translate-y-1"
       >
-        <div
-          v-if="mobileOpen"
-          class="md:hidden border-t border-slate-200 dark:border-white/[0.06] bg-slate-50 dark:bg-surface-1 px-5 py-4 flex flex-col gap-1"
-        >
-          <NuxtLink
-            to="/#about"
-            class="py-3 text-slate-600 dark:text-slate-300 font-medium border-b border-slate-200 dark:border-white/5"
-            @click="mobileOpen = false"
+        <div v-if="mobileOpen" class="flex flex-col gap-1 border-t border-white/[0.06] bg-surface-1 px-5 py-4 md:hidden">
+          <button
+            v-for="link in sectionLinks"
+            :key="link.hash"
+            type="button"
+            class="border-b border-white/5 py-3 text-left font-medium text-slate-300"
+            @click="goToSection(link.hash)"
           >
-            About
+            {{ link.label }}
+          </button>
+          <NuxtLink to="/projects" class="border-b border-white/5 py-3 font-medium text-slate-300" @click="mobileOpen = false">
+            Projects
           </NuxtLink>
-          <NuxtLink
-            to="/#experience"
-            class="py-3 text-slate-600 dark:text-slate-300 font-medium border-b border-slate-200 dark:border-white/5"
-            @click="mobileOpen = false"
-          >
-            Experience
-          </NuxtLink>
-          <NuxtLink
-            to="/#capabilities"
-            class="py-3 text-slate-600 dark:text-slate-300 font-medium border-b border-slate-200 dark:border-white/5"
-            @click="mobileOpen = false"
-          >
-            Capabilities
-          </NuxtLink>
-          <NuxtLink
-            to="/projects"
-            class="py-3 text-slate-600 dark:text-slate-300 font-medium border-b border-slate-200 dark:border-white/5"
-            @click="mobileOpen = false"
-          >
-            Work
-          </NuxtLink>
-          <NuxtLink
-            to="/#stack"
-            class="py-3 text-slate-600 dark:text-slate-300 font-medium border-b border-slate-200 dark:border-white/5"
-            @click="mobileOpen = false"
-          >
-            Stack
-          </NuxtLink>
-          <a
-            href="#contact"
-            class="mt-3 py-3 text-center text-sm font-semibold rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-950"
-            @click="mobileOpen = false"
+          <button
+            type="button"
+            class="mt-3 rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 py-3 text-center text-sm font-semibold text-slate-950"
+            @click="goToSection('#contact')"
           >
             Get in touch
-          </a>
+          </button>
         </div>
       </Transition>
     </header>
 
-    <main class="pt-14 sm:pt-16">
+    <main>
       <slot />
     </main>
 
-    <footer class="border-t border-slate-200 dark:border-white/[0.06] bg-slate-50 dark:bg-surface-1">
-      <div class="container mx-auto px-5 sm:px-6 py-14 flex flex-col md:flex-row md:items-center md:justify-between gap-10">
-        <div>
-          <p class="font-semibold text-slate-900 dark:text-white tracking-tight">Snehal Maheshwari</p>
-          <p class="text-sm text-slate-500 mt-1 max-w-sm">
-            Building dependable, human-centered software with Nuxt, Vue, Tailwind, and modern AI.
-          </p>
+    <footer class="border-t border-white/[0.06] bg-surface-1/60">
+      <div
+        class="container mx-auto flex flex-col items-center justify-between gap-4 px-5 py-8 text-xs text-slate-500 sm:flex-row sm:px-6"
+      >
+        <p>© {{ new Date().getFullYear() }} Snehal Maheshwari. All rights reserved.</p>
+        <div class="flex items-center gap-5">
+          <a :href="GITHUB_URL" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-white">GitHub</a>
+          <a :href="LINKEDIN_URL" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-white">LinkedIn</a>
+          <a :href="`mailto:${EMAIL}`" class="transition-colors hover:text-white">{{ EMAIL }}</a>
         </div>
-        <div class="flex flex-wrap gap-6 text-sm text-slate-600 dark:text-slate-400">
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition-colors"
-            >GitHub (add link)</a
-          >
-          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition-colors"
-            >LinkedIn (add link)</a
-          >
-          <a href="mailto:your-email@example.com" class="hover:text-slate-900 dark:hover:text-white transition-colors">Email</a>
-        </div>
-      </div>
-      <div class="border-t border-slate-200 dark:border-white/[0.04] py-6 text-center text-xs text-slate-500 dark:text-slate-600">
-        © {{ new Date().getFullYear() }} Snehal Maheshwari. All rights reserved.
       </div>
     </footer>
   </div>
 </template>
-
-<script setup lang="ts">
-import { Menu, X } from 'lucide-vue-next'
-
-const mobileOpen = ref(false)
-</script>

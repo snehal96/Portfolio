@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-slate-50 dark:bg-surface-0 text-slate-900 dark:text-slate-100 pb-24">
-    <div v-if="project" class="container mx-auto px-5 sm:px-6 max-w-5xl pt-12">
+    <div v-if="project" class="container mx-auto px-5 sm:px-6 max-w-5xl pt-28">
       <NuxtLink to="/projects" class="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white mb-8 transition-colors">
         <ArrowLeft class="w-4 h-4" />
         Back to projects
@@ -120,7 +120,7 @@
         </div>
       </div>
     </div>
-    <div v-else class="container mx-auto px-5 sm:px-6 max-w-5xl pt-24 text-center">
+    <div v-else class="container mx-auto px-5 sm:px-6 max-w-5xl pt-32 text-center">
       <h1 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">Project not found</h1>
       <NuxtLink to="/projects" class="text-sky-600 dark:text-sky-400 hover:underline">Return to projects</NuxtLink>
     </div>

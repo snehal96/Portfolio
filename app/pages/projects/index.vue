@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-slate-50 dark:bg-surface-0">
-    <div class="pt-24 pb-16 px-5 sm:px-6 container mx-auto max-w-6xl">
+    <div class="pt-28 pb-16 px-5 sm:px-6 container mx-auto max-w-6xl">
       <div class="max-w-2xl mb-12">
         <p class="text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400/90 mb-3">Portfolio</p>
         <h1 class="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white tracking-tight mb-5 leading-tight">
@@ -17,11 +17,11 @@
           v-for="tab in projectFilterTabs"
           :key="tab.id"
           type="button"
-          class="px-4 py-2 rounded-full text-xs font-semibold transition-colors border"
+          class="px-4 py-2 rounded-full text-xs font-semibold transition-colors border backdrop-blur"
           :class="
             activeCategory === tab.id
-              ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-slate-900 dark:border-white'
-              : 'border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/20'
+              ? 'border-sky-400/40 bg-sky-400/15 text-sky-200'
+              : 'border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/25 hover:text-white'
           "
           @click="activeCategory = tab.id"
         >

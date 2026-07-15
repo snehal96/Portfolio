@@ -47,9 +47,8 @@
     --color-fg: #f1f5f9;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
+  /* NOTE: no `scroll-behavior: smooth` here — Lenis owns scrolling and CSS
+     smooth-scroll fights its programmatic scroll + ScrollTrigger pinning. */
 
   body {
     @apply bg-surface-0 text-fg font-sans antialiased;

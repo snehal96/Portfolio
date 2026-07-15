@@ -1,67 +1,59 @@
 <template>
   <article
-    class="group flex flex-col h-full rounded-3xl border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden hover:border-sky-500/25 hover:shadow-lg hover:shadow-sky-500/5 transition-all duration-300 hover:-translate-y-0.5"
+    class="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.03] transition-all duration-300 hover:-translate-y-1 hover:border-sky-500/30 hover:shadow-xl hover:shadow-sky-500/10"
   >
-    <div
-      class="relative h-44 sm:h-48 overflow-hidden border-b border-slate-100 dark:border-white/[0.04]"
-      :class="gradientClass"
-    >
+    <div class="relative h-44 overflow-hidden border-b border-white/[0.04] sm:h-48" :class="gradientClass">
       <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-        <span class="text-[10px] font-mono uppercase tracking-widest text-slate-500 dark:text-white/35 mb-2">{{ hostLabel }}</span>
-        <p class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white/90 tracking-tight max-w-[90%]">
+        <span class="mb-2 font-mono text-[10px] uppercase tracking-widest text-white/35">{{ hostLabel }}</span>
+        <p class="max-w-[90%] text-lg font-bold tracking-tight text-white/90 sm:text-xl">
           {{ project.title }}
         </p>
-        <p v-if="project.tagline" class="mt-2 text-xs text-slate-600 dark:text-white/50 max-w-xs leading-relaxed line-clamp-2">
+        <p v-if="project.tagline" class="mt-2 line-clamp-2 max-w-xs text-xs leading-relaxed text-white/50">
           {{ project.tagline }}
         </p>
       </div>
-      <div
-        class="absolute inset-0 bg-gradient-to-t from-slate-50/90 dark:from-surface-0/90 via-transparent to-transparent opacity-60"
-      />
+      <div class="absolute inset-0 bg-gradient-to-t from-surface-0/90 via-transparent to-transparent opacity-60" />
     </div>
 
-    <div class="p-6 flex flex-col flex-1">
-      <div class="flex flex-wrap items-center gap-2 mb-4">
+    <div class="flex flex-1 flex-col p-6">
+      <div class="mb-4 flex flex-wrap items-center gap-2">
         <span
           v-if="categoryLabel"
-          class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10"
+          class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400"
         >
           {{ categoryLabel }}
         </span>
-        <span
-          class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md capitalize"
-          :class="typeBadgeClass"
-        >
+        <span class="rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider capitalize" :class="typeBadgeClass">
           {{ project.type }}
         </span>
       </div>
 
-      <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6 flex-1 line-clamp-4">
+      <p class="mb-6 line-clamp-4 flex-1 text-sm leading-relaxed text-slate-400">
         {{ project.description }}
       </p>
 
-      <div class="flex flex-wrap gap-2 mb-5">
+      <div class="mb-5 flex flex-wrap gap-2">
         <span
           v-if="project.users"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/15 text-emerald-300/90 text-xs font-medium"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/15 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300/90"
         >
-          <Users class="w-3.5 h-3.5 opacity-80" />
+          <Users class="h-3.5 w-3.5 opacity-80" />
           {{ project.users }}
         </span>
         <span
           v-if="project.timeToBuild"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/10 border border-sky-500/15 text-sky-300/90 text-xs font-medium"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/15 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300/90"
         >
-          <Clock class="w-3.5 h-3.5 opacity-80" />
+          <Clock class="h-3.5 w-3.5 opacity-80" />
           {{ project.timeToBuild }}
         </span>
       </div>
 
-      <div class="flex flex-wrap gap-2 mb-5">
+      <div class="mb-5 flex flex-wrap gap-2">
         <span
           v-for="tech in project.stack"
           :key="tech"
-          class="text-[11px] font-medium px-2 py-1 rounded-md bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.06]"
+          class="rounded-md border border-white/[0.06] bg-white/[0.04] px-2 py-1 text-[11px] font-medium text-slate-400"
         >
           {{ tech }}
         </span>
@@ -69,10 +61,10 @@
 
       <NuxtLink
         :to="`/projects/${project.slug}`"
-        class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/12 text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-white/[0.06] transition-colors group/link"
+        class="group/link inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/[0.12] py-3 text-sm font-semibold text-white transition-colors hover:bg-white/[0.06]"
       >
         Read Case Study
-        <ArrowRight class="w-4 h-4 text-slate-400 dark:text-slate-500 group-hover/link:text-sky-600 dark:group-hover/link:text-sky-400 transition-colors" />
+        <ArrowRight class="h-4 w-4 text-slate-500 transition-colors group-hover/link:text-sky-400" />
       </NuxtLink>
     </div>
   </article>
@@ -112,11 +104,11 @@ const gradientClass = computed(() => {
 
 const typeBadgeClass = computed(() => {
   if (props.project.type === 'shipped') {
-    return 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-300/90'
+    return 'border border-emerald-500/20 bg-emerald-500/10 text-emerald-300/90'
   }
   if (props.project.type === 'experiment') {
-    return 'bg-amber-500/10 border border-amber-500/20 text-amber-200/90'
+    return 'border border-amber-500/20 bg-amber-500/10 text-amber-200/90'
   }
-  return 'bg-slate-500/10 border border-slate-500/20 text-slate-300'
+  return 'border border-slate-500/20 bg-slate-500/10 text-slate-300'
 })
 </script>

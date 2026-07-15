@@ -13,6 +13,9 @@ node_modules
 logs
 *.log
 
+# Generated canvas frame sequence (rebuild with `npm run frames`)
+public/sequence/
+
 # Misc
 .DS_Store
 .fleet
