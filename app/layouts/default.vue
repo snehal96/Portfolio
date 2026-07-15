@@ -16,6 +16,7 @@ const { y: scrollY } = useWindowScroll()
 const scrolled = computed(() => scrollY.value > 40)
 
 const sectionLinks = [
+  { hash: '#experience', label: 'Experience' },
   { hash: '#work', label: 'Work' },
   { hash: '#stack', label: 'Stack' },
 ]
@@ -33,7 +34,9 @@ function goToSection(hash: string) {
 </script>
 
 <template>
-  <div class="min-h-screen overflow-x-hidden bg-surface-0 text-slate-100">
+  <!-- overflow-x-CLIP (not hidden): hidden would make this a scroll container
+       and silently kill every position:sticky descendant (the project deck) -->
+  <div class="min-h-screen overflow-x-clip bg-surface-0 text-slate-100">
     <Head>
       <Title>Snehal Maheshwari | Product Engineer</Title>
       <Meta

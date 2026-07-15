@@ -12,7 +12,7 @@ npm run frames   # generate the canvas image sequence (public/sequence/)
 npm run dev      # http://localhost:3000
 ```
 
-`public/sequence/` is gitignored; `npm run build` regenerates missing frames automatically via the `prebuild` hook.
+Two frame folders: `public/sequence/` holds the **real** (AI-video) frames and is git-tracked; `public/sequence_default/` holds generated placeholders and is gitignored. The generator only ever writes to `sequence_default/` — it will never overwrite your real frames — and the app probes `sequence/` at runtime, falling back to the placeholders automatically. `npm run build` regenerates placeholders via `prebuild` only when neither folder has frames.
 
 ## How the scroll journey works
 
@@ -43,12 +43,19 @@ ffmpeg -i journey.mp4 -vf "fps=120/DUR,scale=1600:900:force_original_aspect_rati
   -frames:v 120 -c:v libwebp -quality 82 public/sequence/frame_%04d.webp
 ```
 
-**3. Done.** If you keep a different frame count, update `count` in `sequence.config.mjs` — chapter timings are fractions, so nothing else changes. (Note: with real frames in place, delete the `prebuild` script from package.json or commit `public/sequence/` so CI doesn't overwrite them.)
+**3. Done.** Frames land in the tracked `public/sequence/` folder and the app picks them up automatically. If you keep a different frame count, update `count` in `sequence.config.mjs` — chapter timings are fractions, so nothing else changes.
+
+## Adding your images
+
+- **Project screenshots** → `public/images/projects/<slug>.webp` (e.g. `allernote.webp`) — the home showcase uses them automatically; until a file exists it shows a branded fallback naming the exact path.
+- **Company logos** → `public/images/companies/<id>.webp` per `app/assets/data/experience.ts` — initials tiles show until then.
 
 ## TODOs left in code
 
+- `app/assets/data/experience.ts` — replace placeholder companies/roles/dates (+ drop logos, above).
 - `app/assets/data/journey.ts` — replace the placeholder `career` chapter with real roles/dates.
 - `app/layouts/default.vue` — real GitHub/LinkedIn URLs (`GITHUB_URL`, `LINKEDIN_URL`); optionally add `public/resume.pdf`.
+- `github-profile/README.md` — copy into your `github.com/<username>/<username>` repo and fill the placeholders (profile README).
 
 ## Production
 

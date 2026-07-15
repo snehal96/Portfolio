@@ -23,7 +23,9 @@ import sharp from 'sharp'
 import { sequenceConfig, frameUrl } from '../sequence.config.mjs'
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
-const OUT_DIR = path.join(ROOT, 'public', sequenceConfig.folder.replace(/^\//, ''))
+// Placeholders ALWAYS go to the fallback folder — public/sequence/ belongs to
+// the user's real (AI-video) frames and is never written by this script.
+const OUT_DIR = path.join(ROOT, 'public', sequenceConfig.fallbackFolder.replace(/^\//, ''))
 const { count: COUNT, width: W, height: H } = sequenceConfig
 const CX = W / 2
 const CY = H / 2
@@ -447,11 +449,16 @@ function rand01Static(i) {
 async function main() {
   const ifMissing = process.argv.includes('--if-missing')
   if (ifMissing) {
-    const allExist = Array.from({ length: COUNT }, (_, i) =>
-      existsSync(path.join(ROOT, 'public', frameUrl(i).replace(/^\//, ''))),
-    ).every(Boolean)
-    if (allExist) {
-      console.log(`[frames] ${COUNT} frames already present — skipping (remove public/sequence to regenerate).`)
+    const allExist = (folder) =>
+      Array.from({ length: COUNT }, (_, i) =>
+        existsSync(path.join(ROOT, 'public', frameUrl(i, folder).replace(/^\//, ''))),
+      ).every(Boolean)
+    if (allExist(sequenceConfig.folder)) {
+      console.log(`[frames] real frames present in public${sequenceConfig.folder} — skipping placeholder generation.`)
+      return
+    }
+    if (allExist(sequenceConfig.fallbackFolder)) {
+      console.log(`[frames] placeholders already present — skipping (remove public${sequenceConfig.fallbackFolder} to regenerate).`)
       return
     }
   }
@@ -464,7 +471,7 @@ async function main() {
     await Promise.all(
       Array.from({ length: Math.min(CHUNK, COUNT - start) }, (_, k) => {
         const idx = start + k
-        const file = path.join(ROOT, 'public', frameUrl(idx).replace(/^\//, ''))
+        const file = path.join(ROOT, 'public', frameUrl(idx, sequenceConfig.fallbackFolder).replace(/^\//, ''))
         return sharp(Buffer.from(renderFrame(idx)), { density: 96 })
           .webp({ quality: 82 })
           .toFile(file)
@@ -478,7 +485,7 @@ async function main() {
   let min = Infinity
   let max = 0
   for (let i = 0; i < COUNT; i++) {
-    const s = await stat(path.join(ROOT, 'public', frameUrl(i).replace(/^\//, '')))
+    const s = await stat(path.join(ROOT, 'public', frameUrl(i, sequenceConfig.fallbackFolder).replace(/^\//, '')))
     total += s.size
     min = Math.min(min, s.size)
     max = Math.max(max, s.size)

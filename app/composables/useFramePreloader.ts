@@ -18,16 +18,28 @@ export function useFramePreloader(options?: { concurrency?: number }) {
   const requestedCount = ref(total)
   const done = ref(false)
   const failed = ref<number[]>([])
+  // real frames when present, generated placeholders otherwise
+  const activeFolder = ref(sequenceConfig.folder)
   const progress = computed(() =>
     requestedCount.value === 0 ? 1 : Math.min(1, loadedCount.value / requestedCount.value),
   )
 
   let startPromise: Promise<void> | null = null
 
+  async function resolveFolder(): Promise<string> {
+    try {
+      const res = await fetch(frameUrl(0), { method: 'HEAD' })
+      if (res.ok) return sequenceConfig.folder
+    } catch {
+      // network hiccup — fall through to placeholders
+    }
+    return sequenceConfig.fallbackFolder
+  }
+
   async function loadOne(index: number) {
     const img = new Image()
     img.decoding = 'async'
-    img.src = frameUrl(index)
+    img.src = frameUrl(index, activeFolder.value)
     try {
       await img.decode()
       images.value[index] = img
@@ -56,6 +68,7 @@ export function useFramePreloader(options?: { concurrency?: number }) {
     requestedCount.value = queue.length
 
     startPromise = (async () => {
+      activeFolder.value = await resolveFolder()
       let cursor = 0
       const workers = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
         while (cursor < queue.length) {
@@ -83,5 +96,5 @@ export function useFramePreloader(options?: { concurrency?: number }) {
     return startPromise
   }
 
-  return { images, progress, loadedCount, total, done, failed, start }
+  return { images, progress, loadedCount, total, done, failed, start, activeFolder }
 }

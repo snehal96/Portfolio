@@ -15,6 +15,12 @@ import SequencePreloader from './SequencePreloader.vue'
 // are applied post-mount while the opaque preloader overlay covers the screen.
 
 const POSTER_FRAME = Math.floor(sequenceConfig.count * 0.75)
+// reduced-motion poster: try the real frames, fall back to placeholders on 404
+const posterSrc = ref(frameUrl(POSTER_FRAME))
+function onPosterError() {
+  const fallback = frameUrl(POSTER_FRAME, sequenceConfig.fallbackFolder)
+  if (posterSrc.value !== fallback) posterSrc.value = fallback
+}
 
 const rootEl = ref<HTMLElement | null>(null)
 const canvasEl = ref<HTMLCanvasElement | null>(null)
@@ -191,10 +197,11 @@ onUnmounted(() => {
   <section v-else class="relative overflow-hidden bg-[#050507]" aria-label="A journey through Snehal's work">
     <div class="relative flex min-h-[80svh] items-center justify-center">
       <img
-        :src="frameUrl(POSTER_FRAME)"
+        :src="posterSrc"
         alt=""
         class="absolute inset-0 h-full w-full object-cover"
         aria-hidden="true"
+        @error="onPosterError"
       />
       <JourneyHero />
     </div>

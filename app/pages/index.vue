@@ -5,7 +5,7 @@ useSeoMeta({
     'Product engineer shipping AI-native web apps with Nuxt, Vue, and Tailwind — from health tech and brand storytelling to developer tooling.',
   ogTitle: 'Snehal Maheshwari — Product Engineer',
   ogDescription: 'AI-native web experiences: Nuxt, Vue, TypeScript, and LLM pipelines people actually trust.',
-  ogImage: '/sequence/frame_0091.webp',
+  ogImage: '/og.webp',
   twitterCard: 'summary_large_image',
 })
 </script>
@@ -13,7 +13,8 @@ useSeoMeta({
 <template>
   <div>
     <JourneyScrollJourney />
-    <ProjectsSection />
+    <ExperienceSection />
+    <ProjectShowcase />
     <TechStack />
     <CtaSection />
   </div>
