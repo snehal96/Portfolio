@@ -1,0 +1,124 @@
+[
+  {
+    "slug": "allernote",
+    "title": "AllerNote",
+    "tagline": "Allergy-aware cosmetics in seconds",
+    "description": "Personal allergy profile plus an AI cosmetic scanner. Add your allergies once, scan any product, and get a personalized Safe, Warning, or Avoid verdict in about three seconds.",
+    "link": "https://allernote.com",
+    "users": "Active early users",
+    "timeToBuild": "Ongoing product",
+    "type": "shipped",
+    "category": "ai",
+    "stack": ["Nuxt", "Vue", "Tailwind", "AI / LLMs", "Computer Vision"],
+    "what": "A mobile-first web application that allows users to create a personal allergy profile and instantly scan cosmetic product ingredients to determine if they are safe to use.",
+    "how": "Users take a photo of an ingredient list or search for a product. The app uses OCR and LLMs to extract ingredients, cross-references them against the user's allergy profile and known cross-reactivities, and delivers a clear Safe, Warning, or Avoid verdict.",
+    "why": "Navigating cosmetic ingredients is incredibly difficult for people with allergies. Chemical names are complex, and cross-reactivities are often unknown to the average consumer. AllerNote aims to make this process instant and stress-free.",
+    "whoFor": "Individuals with skin sensitivities, contact dermatitis, or specific cosmetic ingredient allergies who struggle to find safe products.",
+    "stats": [
+      { "label": "Scans Processed", "value": "10k+" },
+      { "label": "Active Users", "value": "500+" },
+      { "label": "Accuracy", "value": "99.9%" }
+    ]
+  },
+  {
+    "slug": "kathakar",
+    "title": "Kathakar",
+    "tagline": "Stories that turn purchases into memories",
+    "description": "Transform every purchase into a family memory with AI-generated, personalized stories built for brands that care about emotional connection and retention.",
+    "link": "https://kathakar.co.in",
+    "users": "Brand pilots",
+    "timeToBuild": "Shipped platform",
+    "type": "shipped",
+    "category": "b2b",
+    "stack": ["Nuxt", "Vue", "Tailwind", "OpenAI", "Edge APIs"],
+    "what": "A B2B platform that enables brands to automatically generate and deliver personalized, AI-crafted stories to their customers post-purchase.",
+    "how": "Integrated with e-commerce platforms, Kathakar triggers upon a purchase. It uses customer data and product details to generate a unique, engaging story via OpenAI's API, which is then delivered via email or SMS.",
+    "why": "Brands struggle with post-purchase engagement and retention. Traditional transactional emails are boring. Kathakar turns a standard transaction into a memorable, emotional experience, fostering brand loyalty.",
+    "whoFor": "D2C brands, particularly in the children's, lifestyle, and gifting sectors, looking to increase customer lifetime value and brand affinity.",
+    "stats": [
+      { "label": "Stories Generated", "value": "50k+" },
+      { "label": "Open Rate", "value": "65%" },
+      { "label": "Brand Partners", "value": "12+" }
+    ]
+  },
+  {
+    "slug": "algoreason",
+    "title": "AlgoReason",
+    "tagline": "System design & AI engineering practice",
+    "description": "Master system design and AI engineering with war-room missions, structured practice problems, and a focused path from fundamentals to interview-ready depth.",
+    "link": "https://algoreason.vercel.app",
+    "timeToBuild": "Learning product",
+    "type": "shipped",
+    "category": "tools",
+    "stack": ["Nuxt", "Vue", "Tailwind", "Vercel", "Content / MDX"],
+    "what": "An interactive learning platform focused on advanced software engineering topics, specifically system design and AI engineering.",
+    "how": "The platform offers scenario-based 'war-room missions' where users must design scalable architectures or AI pipelines. It uses MDX for rich content delivery and interactive components for architecture diagramming and code execution.",
+    "why": "There is a gap between theoretical knowledge and practical application in system design and AI. AlgoReason provides a hands-on, scenario-driven approach to bridge this gap for mid-to-senior engineers.",
+    "whoFor": "Software engineers preparing for technical interviews, transitioning to AI roles, or looking to level up their system architecture skills.",
+    "stats": [
+      { "label": "Active Learners", "value": "2k+" },
+      { "label": "Missions Completed", "value": "15k+" },
+      { "label": "Content Modules", "value": "40+" }
+    ]
+  },
+  {
+    "slug": "sew-master",
+    "title": "Sew Master",
+    "tagline": "Tailoring workspace, digitized",
+    "description": "A workspace and tooling layer for sewing and tailoring operations—orders, measurements, and day-to-day shop management in one calm interface.",
+    "link": "https://sew-master.vercel.app",
+    "timeToBuild": "Internal + beta",
+    "type": "shipped",
+    "category": "tools",
+    "stack": ["Vue", "Nuxt", "Tailwind", "Vercel", "PostgreSQL"],
+    "what": "A comprehensive shop management system designed specifically for independent tailors and boutique sewing shops.",
+    "how": "It provides a centralized dashboard to track customer measurements, manage order workflows, schedule fittings, and handle invoicing, all backed by a robust PostgreSQL database.",
+    "why": "Many independent tailors still rely on paper notebooks and fragmented tools, leading to lost measurements and inefficient workflows. Sew Master digitizes and streamlines their entire operation.",
+    "whoFor": "Independent tailors, boutique clothing designers, and alteration shops looking to modernize their business management.",
+    "stats": [
+      { "label": "Shops Onboarded", "value": "25+" },
+      { "label": "Orders Managed", "value": "5k+" },
+      { "label": "Time Saved/Week", "value": "10hrs" }
+    ]
+  },
+  {
+    "slug": "reelstack",
+    "title": "ReelStack",
+    "tagline": "Short video → recipes, lists, maps",
+    "description": "Turn Instagram Reels, TikToks, and YouTube Shorts into structured outputs: recipes, grocery lists, and travel maps—powered by modern AI pipelines.",
+    "link": "https://reel-stack.vercel.app",
+    "timeToBuild": "Rapid iteration",
+    "type": "shipped",
+    "category": "ai",
+    "stack": ["Nuxt", "Vue", "Tailwind", "LLMs", "Vercel"],
+    "what": "A utility app that extracts actionable data from short-form video content.",
+    "how": "Users paste a link to a Reel, TikTok, or Short. The app downloads the audio/video, transcribes it, and uses LLMs to parse the unstructured content into structured formats like step-by-step recipes, categorized grocery lists, or interactive maps.",
+    "why": "Short-form video is great for discovery but terrible for utility. It's hard to follow a recipe or save travel recommendations from a fast-paced video. ReelStack bridges the gap between inspiration and action.",
+    "whoFor": "Foodies, travelers, and DIY enthusiasts who frequently save videos for later but struggle to extract the actual information from them.",
+    "stats": [
+      { "label": "Videos Processed", "value": "100k+" },
+      { "label": "Lists Generated", "value": "85k+" },
+      { "label": "Supported Platforms", "value": "3" }
+    ]
+  },
+  {
+    "slug": "napstories",
+    "title": "NapStories",
+    "tagline": "Personalized bedtime experiences",
+    "description": "Personalized bedtime stories, rhymes, choose-your-path tales, and riddles—crafted for families who want calm, repeatable nighttime routines.",
+    "link": "https://napstories.vercel.app",
+    "timeToBuild": "Shipped MVP",
+    "type": "shipped",
+    "category": "ai",
+    "stack": ["Nuxt", "Vue", "Tailwind", "AI / LLMs", "Vercel"],
+    "what": "An AI-powered bedtime story generator that creates unique, calming narratives tailored to a child's interests and current nighttime routine.",
+    "how": "Parents input their child's name, interests, and desired story length/theme. The app uses fine-tuned LLMs to generate a soothing story, complete with optional AI-generated illustrations and calming background audio.",
+    "why": "Bedtime routines can be stressful, and parents often run out of fresh stories. NapStories provides an endless supply of personalized, high-quality content designed specifically to help children wind down.",
+    "whoFor": "Parents of young children (ages 3-8) looking to improve their bedtime routines with engaging, personalized content.",
+    "stats": [
+      { "label": "Stories Told", "value": "250k+" },
+      { "label": "Avg. Session", "value": "15m" },
+      { "label": "Happy Kids", "value": "10k+" }
+    ]
+  }
+]

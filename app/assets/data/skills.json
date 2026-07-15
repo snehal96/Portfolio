@@ -1,0 +1,14 @@
+[
+  { "name": "Nuxt 4", "icon": "Box", "level": "Expert", "group": "Frontend" },
+  { "name": "Vue 3", "icon": "Code2", "level": "Expert", "group": "Frontend" },
+  { "name": "TypeScript", "icon": "FileCode", "level": "Expert", "group": "Languages" },
+  { "name": "Tailwind CSS", "icon": "Layout", "level": "Expert", "group": "Frontend" },
+  { "name": "AI / LLMs", "icon": "Sparkles", "level": "Advanced", "group": "AI" },
+  { "name": "OpenAI API", "icon": "Cpu", "level": "Advanced", "group": "AI" },
+  { "name": "Vercel", "icon": "Zap", "level": "Advanced", "group": "Platform" },
+  { "name": "Node.js", "icon": "Server", "level": "Advanced", "group": "Backend" },
+  { "name": "PostgreSQL", "icon": "Database", "level": "Advanced", "group": "Data" },
+  { "name": "Supabase", "icon": "Database", "level": "Advanced", "group": "Data" },
+  { "name": "AWS", "icon": "Cloud", "level": "Intermediate", "group": "Platform" },
+  { "name": "Docker", "icon": "Container", "level": "Intermediate", "group": "Platform" }
+]
