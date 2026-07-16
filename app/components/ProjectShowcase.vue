@@ -4,9 +4,9 @@ import { ArrowRight } from 'lucide-vue-next'
 import { useProjectFilters } from '~/composables/useProjectFilters'
 import ProjectPage from './ProjectPage.vue'
 
-// Book-flip project showcase: the section pins and pages enter from ABOVE the
-// viewport, flipping down around the RIGHT hinge (rotationY -90 → 0, y -120 → 0)
-// to land flat over the previous page, like a book page falling into place.
+// Book-flip project showcase: the section pins and pages are stacked flat.
+// As you scroll, the TOP page flips away around its LEFT hinge (rotationY 0 -> -110)
+// to reveal the next page underneath, like turning the page of a book.
 const { projects } = useProjectFilters()
 const pageCount = computed(() => projects.length)
 
@@ -29,10 +29,11 @@ onMounted(() => {
     const count = pages.length
     if (count < 2) return
 
-    // pages beyond the first start folded shut ABOVE the viewport (off-screen edge-on)
+    // pages are stacked based on z-index (handled in template)
     pages.forEach((page, i) => {
-      gsap.set(page, { transformOrigin: 'right center', transformPerspective: 1800 })
-      if (i > 0) gsap.set(page, { rotationY: -90, y: -120, autoAlpha: 1 })
+      // left center hinge for a right-to-left flip
+      gsap.set(page, { transformOrigin: 'left center', transformPerspective: 1800 })
+      if (i > 0) gsap.set(page, { autoAlpha: 1 })
     })
 
     const seg = 1 / (count - 1)
@@ -53,18 +54,21 @@ onMounted(() => {
     })
 
     pages.forEach((page, k) => {
-      const prev = pages[k - 1]
-      if (k === 0 || !prev) return
-      const at = (k - 1) * seg
-      // the incoming page swings DOWN and IN around its right hinge:
-      // starts above (y: -120), folded (rotationY: -90), sweeps down + unfolding
-      // to land flat (y: 0, rotationY: 0) over the current page
-      tl.to(page, { y: 0, rotationY: 0, duration: seg * 0.88, ease: 'power2.inOut' }, at)
-      // hinge shadow lifts as the page lays flat
+      if (k === count - 1) return // The last page doesn't flip away
+      const next = pages[k + 1]
+      const at = k * seg
+      
+      // the current page flips LEFT and fades out
+      tl.to(page, { rotationY: -110, opacity: 0, duration: seg * 0.88, ease: 'power2.inOut' }, at)
+      
+      // shade darkens as the page flips up and blocks light
       const shade = page.querySelector('.page-shade')
-      if (shade) tl.fromTo(shade, { opacity: 1 }, { opacity: 0, duration: seg * 0.88, ease: 'power1.out' }, at)
-      // the covered page settles back slightly
-      tl.to(prev, { scale: 0.97, duration: seg * 0.88, ease: 'power1.inOut' }, at)
+      if (shade) tl.fromTo(shade, { opacity: 0 }, { opacity: 1, duration: seg * 0.88, ease: 'power1.in' }, at)
+      
+      // the revealed page below it scales up slightly as the weight is lifted
+      if (next) {
+        tl.fromTo(next, { scale: 0.95 }, { scale: 1, duration: seg * 0.88, ease: 'power1.inOut' }, at)
+      }
     })
   }, rootEl.value!)
 })
@@ -99,12 +103,12 @@ onUnmounted(() => ctx?.revert())
         :ref="(el) => setPageRef(el, i)"
         class="absolute inset-0"
         :class="i > 0 && 'book-page-closed'"
-        :style="{ zIndex: i + 1, pointerEvents: i === activePage ? 'auto' : 'none' }"
+        :style="{ zIndex: projects.length - i, pointerEvents: i === activePage ? 'auto' : 'none' }"
       >
         <ProjectPage :project="project" :index="i" class="h-full" />
         <!-- spine shadow while the page is mid-flip -->
         <div
-          v-if="i > 0"
+          v-if="i < projects.length - 1"
           class="page-shade pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-r from-black/80 via-black/25 to-transparent opacity-0"
           aria-hidden="true"
         />
