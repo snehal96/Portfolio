@@ -4,9 +4,9 @@ import { ArrowRight } from 'lucide-vue-next'
 import { useProjectFilters } from '~/composables/useProjectFilters'
 import ProjectPage from './ProjectPage.vue'
 
-// Book-flip project showcase: the section pins and each scroll segment turns
-// a full project "page" open from the left spine (rotationY 90 → 0 with
-// perspective), left to right, like flipping through a book.
+// Book-flip project showcase: the section pins and pages enter from ABOVE the
+// viewport, flipping down around the RIGHT hinge (rotationY -90 → 0, y -120 → 0)
+// to land flat over the previous page, like a book page falling into place.
 const { projects } = useProjectFilters()
 const pageCount = computed(() => projects.length)
 
@@ -29,10 +29,10 @@ onMounted(() => {
     const count = pages.length
     if (count < 2) return
 
-    // pages beyond the first start folded shut on the left spine (edge-on)
+    // pages beyond the first start folded shut ABOVE the viewport (off-screen edge-on)
     pages.forEach((page, i) => {
-      gsap.set(page, { transformOrigin: 'left center', transformPerspective: 1800 })
-      if (i > 0) gsap.set(page, { rotationY: 90, autoAlpha: 1 })
+      gsap.set(page, { transformOrigin: 'right center', transformPerspective: 1800 })
+      if (i > 0) gsap.set(page, { rotationY: -90, y: -120, autoAlpha: 1 })
     })
 
     const seg = 1 / (count - 1)
@@ -56,13 +56,15 @@ onMounted(() => {
       const prev = pages[k - 1]
       if (k === 0 || !prev) return
       const at = (k - 1) * seg
-      // the page swings open, left → right
-      tl.to(page, { rotationY: 0, duration: seg * 0.9, ease: 'power2.inOut' }, at)
-      // spine shadow lifts as the page lays flat
+      // the incoming page swings DOWN and IN around its right hinge:
+      // starts above (y: -120), folded (rotationY: -90), sweeps down + unfolding
+      // to land flat (y: 0, rotationY: 0) over the current page
+      tl.to(page, { y: 0, rotationY: 0, duration: seg * 0.88, ease: 'power2.inOut' }, at)
+      // hinge shadow lifts as the page lays flat
       const shade = page.querySelector('.page-shade')
-      if (shade) tl.fromTo(shade, { opacity: 1 }, { opacity: 0, duration: seg * 0.9, ease: 'power1.out' }, at)
-      // the page underneath settles back slightly
-      tl.to(prev, { scale: 0.97, duration: seg * 0.9, ease: 'power1.inOut' }, at)
+      if (shade) tl.fromTo(shade, { opacity: 1 }, { opacity: 0, duration: seg * 0.88, ease: 'power1.out' }, at)
+      // the covered page settles back slightly
+      tl.to(prev, { scale: 0.97, duration: seg * 0.88, ease: 'power1.inOut' }, at)
     })
   }, rootEl.value!)
 })
@@ -77,7 +79,7 @@ onUnmounted(() => ctx?.revert())
     ref="rootEl"
     class="flex h-[100svh] flex-col overflow-hidden border-t border-white/[0.06] bg-[#07080d] px-5 sm:px-6"
   >
-    <div class="container mx-auto flex w-full max-w-6xl items-end justify-between gap-6 pb-6 pt-24">
+    <div class="flex w-full items-end justify-between gap-6 pb-6 pt-24 px-5 sm:px-6 md:px-8">
       <div class="max-w-xl">
         <p class="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">Selected work</p>
         <h2 class="text-2xl font-bold tracking-tight text-white md:text-4xl">Six products — flip through</h2>
@@ -90,7 +92,7 @@ onUnmounted(() => ctx?.revert())
       </div>
     </div>
 
-    <div class="container relative mx-auto mb-[5svh] w-full max-w-6xl flex-1">
+    <div class="relative w-full flex-1 mb-[5svh] px-5 sm:px-6 md:px-8">
       <div
         v-for="(project, i) in projects"
         :key="project.slug"
@@ -109,7 +111,7 @@ onUnmounted(() => ctx?.revert())
       </div>
     </div>
 
-    <div class="container mx-auto w-full max-w-6xl pb-5 text-right">
+    <div class="w-full pb-5 text-right px-5 sm:px-6 md:px-8">
       <NuxtLink
         to="/projects"
         class="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 transition-colors hover:text-sky-300"
