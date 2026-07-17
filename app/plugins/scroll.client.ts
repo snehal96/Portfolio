@@ -6,6 +6,11 @@ import 'lenis/dist/lenis.css'
 // Registers GSAP's ScrollTrigger once and drives Lenis (smooth scroll) from
 // gsap's ticker so both share one rAF and ScrollTrigger stays in sync.
 export default defineNuxtPlugin((nuxtApp) => {
+  // prevent browser from restoring scroll position on reload
+  if (history.scrollRestoration !== 'manual') history.scrollRestoration = 'manual'
+  // reset scroll to top for clean page reload
+  window.scrollTo(0, 0)
+
   gsap.registerPlugin(ScrollTrigger)
   // iOS URL-bar show/hide fires resize events that would thrash pin measurements
   ScrollTrigger.config({ ignoreMobileResize: true })

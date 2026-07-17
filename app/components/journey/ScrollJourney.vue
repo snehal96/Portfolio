@@ -116,11 +116,17 @@ onMounted(async () => {
     return
   }
 
+  // reset scroll to top immediately for clean reload
+  window.scrollTo(0, 0)
+
   const { $lenis } = useNuxtApp()
   $lenis?.stop() // scroll locked until every frame is decoded
 
-  // hide overlay elements while the opaque preloader still covers the screen
+  // hide all journey content while the opaque preloader covers the screen
   const cards = cardRefs.value.map((c) => c.el).filter(Boolean) as HTMLElement[]
+  if (canvasEl.value) gsap.set(canvasEl.value, { autoAlpha: 0 })
+  if (heroRef.value?.el) gsap.set(heroRef.value.el, { autoAlpha: 0 })
+  if (hintEl.value) gsap.set(hintEl.value, { autoAlpha: 0 })
   if (cards.length) gsap.set(cards, { autoAlpha: 0 })
 
   await preloader.start()
@@ -130,11 +136,7 @@ onMounted(async () => {
   heroRef.value?.play()
 
   const overlay = preloaderRef.value?.$el as HTMLElement | undefined
-  gsap.to(overlay ?? {}, {
-    autoAlpha: 0,
-    duration: 0.6,
-    ease: 'power1.inOut',
-    delay: 0.15,
+  const tl = gsap.timeline({
     onComplete: async () => {
       preloaderGone.value = true
       await nextTick()
@@ -148,6 +150,12 @@ onMounted(async () => {
       $lenis?.start()
     },
   })
+
+  // fade out preloader and fade in journey content in parallel
+  tl.to(overlay ?? {}, { autoAlpha: 0, duration: 0.6, ease: 'power1.inOut' }, 0.15)
+  tl.to(canvasEl.value ?? {}, { autoAlpha: 1, duration: 0.5, ease: 'power1.inOut' }, 0.2)
+  tl.to(heroRef.value?.el ?? {}, { autoAlpha: 1, duration: 0.5, ease: 'power1.inOut' }, 0.2)
+  tl.to(hintEl.value ?? {}, { autoAlpha: 1, duration: 0.5, ease: 'power1.inOut' }, 0.3)
 })
 
 onUnmounted(() => {
@@ -165,24 +173,32 @@ onUnmounted(() => {
     class="relative isolate h-[100svh] overflow-hidden bg-[#050507]"
     aria-label="A scroll journey through Snehal's work"
   >
-    <canvas ref="canvasEl" class="absolute inset-0 h-full w-full" aria-hidden="true" />
+    <canvas
+      ref="canvasEl"
+      class="absolute inset-0 h-full w-full"
+      :style="{ opacity: preloaderGone ? 1 : 0, pointerEvents: preloaderGone ? 'auto' : 'none' }"
+      aria-hidden="true"
+    />
 
     <!-- seam into the next section -->
     <div class="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-24 bg-gradient-to-t from-surface-0 to-transparent" />
 
-    <JourneyHero ref="heroRef" />
+    <div :style="{ opacity: preloaderGone ? 1 : 0, pointerEvents: preloaderGone ? 'auto' : 'none' }">
+      <JourneyHero ref="heroRef" />
 
-    <ChapterCard
-      v-for="(chapter, i) in journeyChapters"
-      :key="chapter.id"
-      :ref="(el) => setCardRef(el, i)"
-      :chapter="chapter"
-      :class="cardPositionClass(chapter.side)"
-    />
+      <ChapterCard
+        v-for="(chapter, i) in journeyChapters"
+        :key="chapter.id"
+        :ref="(el) => setCardRef(el, i)"
+        :chapter="chapter"
+        :class="cardPositionClass(chapter.side)"
+      />
+    </div>
 
     <div
       ref="hintEl"
       class="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-slate-500"
+      :style="{ opacity: preloaderGone ? 1 : 0, pointerEvents: preloaderGone ? 'auto' : 'none' }"
     >
       <span class="text-[10px] font-semibold uppercase tracking-[0.3em]">Scroll</span>
       <span class="scroll-hint-track relative block h-8 w-px overflow-hidden bg-white/15">

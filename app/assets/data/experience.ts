@@ -25,7 +25,7 @@ export const experienceEntries: ExperienceEntry[] = [
   },
   {
     id: 'blibli',
-    company: 'Blibli.com (GDN Commerce)',
+    company: 'Quinbay Technologies (Blibli.com - GDN Commerce)',
     role: 'Lead Software Engineer',
     period: 'Aug 2022 — Feb 2026',
     highlights: [
