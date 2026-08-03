@@ -11,9 +11,6 @@ withDefaults(
   { stacked: false },
 )
 
-// Outer element carries the (static) positioning classes from the parent;
-// inner element is the gsap tween target, so transforms never collide with
-// positioning translates.
 const cardEl = ref<HTMLElement | null>(null)
 defineExpose({ el: cardEl })
 </script>
@@ -22,20 +19,20 @@ defineExpose({ el: cardEl })
   <div :class="stacked ? 'relative flex justify-center' : 'pointer-events-none absolute z-20'">
     <article
       ref="cardEl"
-      class="pointer-events-auto rounded-3xl border border-white/10 bg-white/[0.06] p-6 shadow-2xl shadow-black/40 ring-1 ring-inset ring-white/[0.04] backdrop-blur-xl sm:p-8"
-      :class="stacked ? 'w-full max-w-xl' : 'w-[min(88vw,26rem)]'"
+      class="pointer-events-auto rounded-2xl border border-white/15 bg-[#0a0b12]/95 p-5 shadow-2xl shadow-black/60 ring-1 ring-inset ring-white/[0.06] backdrop-blur-2xl sm:rounded-3xl sm:border-white/10 sm:bg-white/[0.08] sm:p-7"
+      :class="stacked ? 'w-full max-w-xl' : 'w-[min(92vw,26rem)]'"
     >
-      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-sky-400">{{ chapter.kicker }}</p>
-      <h2 class="mt-3 text-2xl font-bold leading-tight tracking-tight text-slate-50 sm:text-3xl">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-400 sm:text-xs">{{ chapter.kicker }}</p>
+      <h2 class="mt-2 text-xl font-bold leading-tight tracking-tight text-slate-50 sm:mt-3 sm:text-2xl lg:text-3xl">
         {{ chapter.title }}
       </h2>
-      <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">{{ chapter.body }}</p>
+      <p class="mt-2.5 text-xs leading-relaxed text-slate-300 sm:mt-4 sm:text-sm md:text-base">{{ chapter.body }}</p>
 
-      <ul class="mt-5 flex flex-wrap gap-2">
+      <ul class="mt-4 flex flex-wrap gap-1.5 sm:mt-5 sm:gap-2">
         <li
           v-for="chip in chapter.chips"
           :key="chip"
-          class="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-medium text-sky-200/90"
+          class="rounded-full border border-sky-400/20 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-medium text-sky-200 sm:px-3 sm:py-1 sm:text-xs"
         >
           {{ chip }}
         </li>
@@ -44,10 +41,10 @@ defineExpose({ el: cardEl })
       <NuxtLink
         v-if="chapter.link"
         :to="chapter.link.to"
-        class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-sky-400 transition-colors hover:text-sky-300"
+        class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 transition-colors hover:text-sky-300 sm:mt-6 sm:text-sm"
       >
         {{ chapter.link.label }}
-        <ArrowRight class="h-4 w-4" />
+        <ArrowRight class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
       </NuxtLink>
     </article>
   </div>

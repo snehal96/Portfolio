@@ -18,6 +18,7 @@ export const experienceEntries: ExperienceEntry[] = [
     role: 'Lead Software Engineer',
     period: 'Feb 2026 — Present',
     highlights: [
+      'Built an AI agent to automate test generation, achieving 92%+ code coverage.',
       'Implemented SSR for discovery and re-architected the add-to-cart flow on Blibli.com discovery pages',
       'Accelerating delivery and review cycles with AI-assisted development (Cursor, Claude Code)',
     ],

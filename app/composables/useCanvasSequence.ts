@@ -1,8 +1,5 @@
 import { sequenceConfig } from '~~/sequence.config.mjs'
 
-// Draws sequence frames onto a canvas with object-fit:cover math.
-// Frame swapping is a direct canvas paint keyed to an integer frame index —
-// no CSS transitions anywhere in this path.
 export function useCanvasSequence(
   canvasRef: Ref<HTMLCanvasElement | null>,
   images: Ref<(HTMLImageElement | undefined)[]>,
@@ -21,7 +18,6 @@ export function useCanvasSequence(
     if (rect.width === 0 || rect.height === 0) return
     cssWidth = rect.width
     cssHeight = rect.height
-    // cap DPR at 2 — the 1600px sources gain nothing above that
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     canvas.width = Math.round(cssWidth * dpr)
     canvas.height = Math.round(cssHeight * dpr)
@@ -36,22 +32,29 @@ export function useCanvasSequence(
 
     let img = images.value[index]
     if (!img) {
-      // frame not ready (only possible pre-preload or after a hard failure):
-      // fall back to the nearest available neighbor
       for (let offset = 1; offset < sequenceConfig.count && !img; offset++) {
         img = images.value[index - offset] ?? images.value[index + offset]
       }
       if (!img) return
     }
 
-    const scale = Math.max(cssWidth / img.naturalWidth, cssHeight / img.naturalHeight)
+    // Responsive scaling: on narrow portrait screens, adapt scale to prevent severe cropping
+    const isMobile = cssWidth < 768
+    const scale = isMobile
+      ? Math.max(cssWidth / img.naturalWidth, (cssHeight * 0.85) / img.naturalHeight)
+      : Math.max(cssWidth / img.naturalWidth, cssHeight / img.naturalHeight)
+
     const drawWidth = img.naturalWidth * scale
     const drawHeight = img.naturalHeight * scale
 
-    // opaque fill first so a resize never flashes transparent
+    // Opaque background fill
     ctx.fillStyle = '#050507'
     ctx.fillRect(0, 0, cssWidth, cssHeight)
-    ctx.drawImage(img, (cssWidth - drawWidth) / 2, (cssHeight - drawHeight) / 2, drawWidth, drawHeight)
+
+    const drawX = (cssWidth - drawWidth) / 2
+    const drawY = (cssHeight - drawHeight) / 2
+
+    ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight)
 
     lastDrawn = index
     currentFrame.value = index

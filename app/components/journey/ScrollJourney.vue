@@ -7,15 +7,7 @@ import ChapterCard from './ChapterCard.vue'
 import JourneyHero from './JourneyHero.vue'
 import SequencePreloader from './SequencePreloader.vue'
 
-// The pinned scroll journey: a canvas image sequence scrubbed by
-// GSAP ScrollTrigger, with the hero and glassmorphic chapter cards overlaid.
-//
-// SSR note: this section is deliberately NOT <ClientOnly> — the hero headline
-// and every chapter's copy render on the server for SEO. Initial hidden states
-// are applied post-mount while the opaque preloader overlay covers the screen.
-
 const POSTER_FRAME = Math.floor(sequenceConfig.count * 0.75)
-// reduced-motion poster: try the real frames, fall back to placeholders on 404
 const posterSrc = ref(frameUrl(POSTER_FRAME))
 function onPosterError() {
   const fallback = frameUrl(POSTER_FRAME, sequenceConfig.fallbackFolder)
@@ -41,9 +33,8 @@ function setCardRef(component: unknown, index: number) {
   if (component) cardRefs.value[index] = component as InstanceType<typeof ChapterCard>
 }
 
-/** Static positioning per side — applied to the card's outer (non-tweened) wrapper. */
 function cardPositionClass(side: 'left' | 'right') {
-  const mobile = 'inset-x-0 bottom-16 flex justify-center px-4'
+  const mobile = 'inset-x-0 bottom-12 flex justify-center px-3 sm:px-4'
   return side === 'left'
     ? `${mobile} md:inset-x-auto md:bottom-auto md:block md:px-0 md:left-[6%] md:top-1/2 md:-translate-y-1/2`
     : `${mobile} md:inset-x-auto md:bottom-auto md:block md:px-0 md:right-[6%] md:top-1/2 md:-translate-y-1/2`
@@ -64,28 +55,25 @@ function buildTimeline() {
         scrollTrigger: {
           trigger: rootEl.value,
           start: 'top top',
-          end: '+=500%', // ~5 viewports of scroll for 120 frames
+          end: mobile ? '+=300%' : '+=500%',
           pin: true,
-          scrub: 0.6, // frames chase the scrollbar with slight inertia; use `true` for strict 1:1
+          scrub: mobile ? 0.3 : 0.6,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       })
 
-      // Normalized master timeline (duration 1): every position below is a
-      // fraction of the pinned distance, matching journey.ts ranges.
       tl.to(
         playhead,
         {
           frame: sequenceConfig.count - 1,
           duration: 1,
-          // draw() snaps to integers and only repaints on frame change
           onUpdate: () => sequence.draw(playhead.frame),
         },
         0,
       )
 
-      if (heroEl) tl.to(heroEl, { autoAlpha: 0, y: -40, scale: 0.96, duration: 0.08, ease: 'power1.in' }, 0.02)
+      if (heroEl) tl.to(heroEl, { autoAlpha: 0, y: -30, scale: 0.97, duration: 0.08, ease: 'power1.in' }, 0.02)
       if (hintEl.value) tl.to(hintEl.value, { autoAlpha: 0, duration: 0.03, ease: 'power1.in' }, 0.02)
 
       journeyChapters.forEach((chapter, i) => {
@@ -94,15 +82,14 @@ function buildTimeline() {
         const fromX = mobile ? 0 : chapter.side === 'left' ? -48 : 48
         tl.fromTo(
           el,
-          { autoAlpha: 0, x: fromX, y: 32 },
-          { autoAlpha: 1, x: 0, y: 0, duration: 0.05, ease: 'power2.out' },
+          { autoAlpha: 0, x: fromX, y: 24 },
+          { autoAlpha: 1, x: 0, y: 0, duration: 0.06, ease: 'power2.out' },
           chapter.range.in,
         )
-        tl.to(el, { autoAlpha: 0, y: -24, duration: 0.05, ease: 'power1.in' }, chapter.range.out)
+        tl.to(el, { autoAlpha: 0, y: -20, duration: 0.05, ease: 'power1.in' }, chapter.range.out)
       })
 
-      // dim into the unpin so the handoff to the next section reads as an ending
-      if (canvasEl.value) tl.to(canvasEl.value, { filter: 'brightness(0.55)', duration: 0.06 }, 0.94)
+      if (canvasEl.value) tl.to(canvasEl.value, { filter: 'brightness(0.6)', duration: 0.06 }, 0.94)
     },
   )
 }
@@ -111,51 +98,33 @@ onMounted(async () => {
   reduced.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   if (reduced.value) {
-    // static branch: no preloading, no pin — just reveal the page
     preloaderGone.value = true
     return
   }
 
-  // reset scroll to top immediately for clean reload
-  window.scrollTo(0, 0)
-
   const { $lenis } = useNuxtApp()
-  $lenis?.stop() // scroll locked until every frame is decoded
+  $lenis?.stop()
 
-  // hide all journey content while the opaque preloader covers the screen
-  const cards = cardRefs.value.map((c) => c.el).filter(Boolean) as HTMLElement[]
-  if (canvasEl.value) gsap.set(canvasEl.value, { autoAlpha: 0 })
-  if (heroRef.value?.el) gsap.set(heroRef.value.el, { autoAlpha: 0 })
-  if (hintEl.value) gsap.set(hintEl.value, { autoAlpha: 0 })
-  if (cards.length) gsap.set(cards, { autoAlpha: 0 })
+  try {
+    await preloader.start()
+  } catch (err) {
+    console.warn('Preloader start exception:', err)
+  } finally {
+    sequence.init()
+    sequence.draw(0, true)
+    heroRef.value?.play()
 
-  await preloader.start()
+    if (canvasEl.value) gsap.set(canvasEl.value, { autoAlpha: 1 })
+    if (heroRef.value?.el) gsap.set(heroRef.value.el, { autoAlpha: 1 })
+    if (hintEl.value) gsap.set(hintEl.value, { autoAlpha: 1 })
 
-  sequence.init()
-  sequence.draw(0, true)
-  heroRef.value?.play()
-
-  const overlay = preloaderRef.value?.$el as HTMLElement | undefined
-  const tl = gsap.timeline({
-    onComplete: async () => {
-      preloaderGone.value = true
-      await nextTick()
-      buildTimeline()
-      // triggers refresh in CREATION order by default — sections mounted
-      // before this pin (book flip, timeline) would measure their start
-      // while this pin's spacer is reverted and go permanently stale.
-      // sort() switches refresh to document order.
-      ScrollTrigger.sort()
-      ScrollTrigger.refresh()
-      $lenis?.start()
-    },
-  })
-
-  // fade out preloader and fade in journey content in parallel
-  tl.to(overlay ?? {}, { autoAlpha: 0, duration: 0.6, ease: 'power1.inOut' }, 0.15)
-  tl.to(canvasEl.value ?? {}, { autoAlpha: 1, duration: 0.5, ease: 'power1.inOut' }, 0.2)
-  tl.to(heroRef.value?.el ?? {}, { autoAlpha: 1, duration: 0.5, ease: 'power1.inOut' }, 0.2)
-  tl.to(hintEl.value ?? {}, { autoAlpha: 1, duration: 0.5, ease: 'power1.inOut' }, 0.3)
+    preloaderGone.value = true
+    await nextTick()
+    buildTimeline()
+    ScrollTrigger.sort()
+    ScrollTrigger.refresh()
+    $lenis?.start()
+  }
 })
 
 onUnmounted(() => {
@@ -166,7 +135,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <!-- motion branch: pinned canvas scrub -->
+  <!-- motion branch: canvas scrub -->
   <section
     v-if="!reduced"
     ref="rootEl"
@@ -175,7 +144,7 @@ onUnmounted(() => {
   >
     <canvas
       ref="canvasEl"
-      class="absolute inset-0 h-full w-full"
+      class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
       :style="{ opacity: preloaderGone ? 1 : 0, pointerEvents: preloaderGone ? 'auto' : 'none' }"
       aria-hidden="true"
     />
@@ -214,7 +183,7 @@ onUnmounted(() => {
     />
   </section>
 
-  <!-- reduced-motion branch: static poster + stacked chapters, no pin, no scrub -->
+  <!-- reduced-motion branch -->
   <section v-else class="relative overflow-hidden bg-[#050507]" aria-label="A journey through Snehal's work">
     <div class="relative flex min-h-[80svh] items-center justify-center">
       <img
@@ -226,7 +195,7 @@ onUnmounted(() => {
       />
       <JourneyHero />
     </div>
-    <div class="relative mx-auto max-w-3xl space-y-10 px-6 pb-28 pt-8">
+    <div class="relative mx-auto max-w-3xl space-y-8 px-5 pb-24 pt-6 sm:px-6">
       <ChapterCard v-for="chapter in journeyChapters" :key="chapter.id" :chapter="chapter" stacked />
     </div>
   </section>

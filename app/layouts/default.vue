@@ -9,7 +9,6 @@ const EMAIL = 'snehal.maheshwari14@gmail.com'
 const mobileOpen = ref(false)
 const route = useRoute()
 
-// header is transparent over the journey canvas, gains glass after scrolling
 const { y: scrollY } = useWindowScroll()
 const scrolled = computed(() => scrollY.value > 40)
 
@@ -32,8 +31,6 @@ function goToSection(hash: string) {
 </script>
 
 <template>
-  <!-- overflow-x-CLIP (not hidden): hidden would make this a scroll container
-       and silently kill every position:sticky descendant (the project deck) -->
   <div class="min-h-screen overflow-x-clip bg-surface-0 text-slate-100">
     <Head>
       <Title>Snehal Maheshwari | Product Engineer</Title>
@@ -44,11 +41,11 @@ function goToSection(hash: string) {
     </Head>
 
     <header
-      class="fixed top-0 z-50 w-full transition-colors duration-300"
-      :class="scrolled || mobileOpen ? 'border-b border-white/[0.06] bg-surface-0/70 backdrop-blur-xl' : 'border-b border-transparent bg-transparent'"
+      class="fixed top-0 z-50 w-full transition-all duration-300"
+      :class="scrolled || mobileOpen ? 'border-b border-white/[0.08] bg-surface-0/80 backdrop-blur-2xl' : 'border-b border-transparent bg-transparent'"
     >
-      <div class="container mx-auto flex h-14 items-center justify-between gap-4 px-5 sm:h-16 sm:px-6">
-        <NuxtLink to="/" class="group flex shrink-0 items-center gap-3">
+      <div class="container mx-auto flex h-14 items-center justify-between gap-4 px-4 sm:h-16 sm:px-6">
+        <NuxtLink to="/" class="group flex shrink-0 items-center gap-3" @click="mobileOpen = false">
           <div
             class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-sky-400/20 to-indigo-500/20 text-sm font-bold text-sky-300 transition-colors group-hover:border-sky-500/30"
           >
@@ -56,21 +53,21 @@ function goToSection(hash: string) {
           </div>
           <div class="flex flex-col leading-tight">
             <span class="text-sm font-semibold tracking-tight text-white">Snehal Maheshwari</span>
-            <span class="text-[11px] font-medium text-slate-500">Lead Software Engineer</span>
+            <span class="text-[11px] font-medium text-slate-400">Lead Software Engineer</span>
           </div>
         </NuxtLink>
 
-        <nav class="hidden items-center gap-1 text-sm font-medium text-slate-400 md:flex">
+        <nav class="hidden items-center gap-1 text-sm font-medium text-slate-300 md:flex">
           <button
             v-for="link in sectionLinks"
             :key="link.hash"
             type="button"
-            class="rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.04] hover:text-white"
+            class="rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.06] hover:text-white"
             @click="goToSection(link.hash)"
           >
             {{ link.label }}
           </button>
-          <NuxtLink to="/projects" class="rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.04] hover:text-white">
+          <NuxtLink to="/projects" class="rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.06] hover:text-white">
             Projects
           </NuxtLink>
         </nav>
@@ -87,8 +84,8 @@ function goToSection(hash: string) {
           </button>
           <button
             type="button"
-            class="rounded-lg border border-white/10 p-2 text-slate-300 hover:bg-white/5 md:hidden"
-            aria-label="Open menu"
+            class="rounded-xl border border-white/12 bg-white/[0.04] p-2 text-slate-200 transition-colors hover:bg-white/10 md:hidden"
+            aria-label="Toggle navigation menu"
             @click="mobileOpen = !mobileOpen"
           >
             <Menu v-if="!mobileOpen" class="h-5 w-5" />
@@ -97,30 +94,31 @@ function goToSection(hash: string) {
         </div>
       </div>
 
+      <!-- Mobile Navigation Drawer -->
       <Transition
         enter-active-class="transition duration-200 ease-out"
-        enter-from-class="opacity-0 -translate-y-1"
+        enter-from-class="opacity-0 -translate-y-2"
         enter-to-class="opacity-100 translate-y-0"
         leave-active-class="transition duration-150 ease-in"
         leave-from-class="opacity-100 translate-y-0"
-        leave-to-class="opacity-0 -translate-y-1"
+        leave-to-class="opacity-0 -translate-y-2"
       >
-        <div v-if="mobileOpen" class="flex flex-col gap-1 border-t border-white/[0.06] bg-surface-1 px-5 py-4 md:hidden">
+        <div v-if="mobileOpen" class="flex flex-col border-t border-white/10 bg-[#080910]/95 px-5 py-4 backdrop-blur-2xl md:hidden">
           <button
             v-for="link in sectionLinks"
             :key="link.hash"
             type="button"
-            class="border-b border-white/5 py-3 text-left font-medium text-slate-300"
+            class="border-b border-white/[0.06] py-3.5 text-left text-sm font-semibold text-slate-200 transition-colors active:text-sky-400"
             @click="goToSection(link.hash)"
           >
             {{ link.label }}
           </button>
-          <NuxtLink to="/projects" class="border-b border-white/5 py-3 font-medium text-slate-300" @click="mobileOpen = false">
+          <NuxtLink to="/projects" class="border-b border-white/[0.06] py-3.5 text-sm font-semibold text-slate-200" @click="mobileOpen = false">
             Projects
           </NuxtLink>
           <button
             type="button"
-            class="mt-3 rounded-full bg-gradient-to-r from-sky-400 to-indigo-500 py-3 text-center text-sm font-semibold text-slate-950"
+            class="mt-4 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 py-3 text-center text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 active:scale-[0.98]"
             @click="goToSection('#contact')"
           >
             Get in touch
