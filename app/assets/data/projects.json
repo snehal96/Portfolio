@@ -18,6 +18,15 @@
     "how": "Users take a photo of an ingredient list or search for a product. The app uses OCR and LLMs to extract ingredients, cross-references them against the user's allergy profile and known cross-reactivities, and delivers a clear Safe, Warning, or Avoid verdict.",
     "why": "Navigating cosmetic ingredients is incredibly difficult for people with allergies. Chemical names are complex, and cross-reactivities are often unknown to the average consumer. AllerNote aims to make this process instant and stress-free.",
     "whoFor": "Individuals with skin sensitivities, contact dermatitis, or specific cosmetic ingredient allergies who struggle to find safe products.",
+    "challenge": "Cosmetic labels feature dense chemical nomenclature (INCI names) and multi-language listings, making standard OCR unreliable for safety-critical allergy matching.",
+    "solution": "Built a multi-tier parsing pipeline utilizing vision LLMs to extract raw INCI text, normalize chemical synonyms against standardized cosmetic databases, and compute real-time safety verdicts.",
+    "features": [
+      "Instant camera OCR scanner for physical product ingredient labels",
+      "Personalized allergen & sensitivity profile management",
+      "Color-coded Safe / Warning / Avoid safety verdicts with ingredient breakdowns",
+      "Database search across 900+ tracked chemical synonyms and allergen families",
+      "Offline-capable PWA support for quick scans on mobile devices"
+    ],
     "stats": [],
     "image": "/images/projects/allernote.webp"
   },
@@ -40,6 +49,15 @@
     "how": "Integrated with e-commerce platforms, Kathakar triggers upon a purchase. It uses customer data and product details to generate a unique, engaging story via OpenAI's API, which is then delivered via email or SMS.",
     "why": "Brands struggle with post-purchase engagement and retention. Traditional transactional emails are boring. Kathakar turns a standard transaction into a memorable, emotional experience, fostering brand loyalty.",
     "whoFor": "D2C brands, particularly in the children's, lifestyle, and gifting sectors, looking to increase customer lifetime value and brand affinity.",
+    "challenge": "Generic AI narrative prompts produced repetitive bedtime stories that lacked brand tone alignment and specific product tie-ins.",
+    "solution": "Designed structured prompt chains and dynamic brand context templates that inject customer names, purchase context, and brand voice guidelines to render custom illustrated story experiences.",
+    "features": [
+      "Automated e-commerce webhook integration for post-purchase triggers",
+      "Customizable brand voice and character profile templates",
+      "Multi-format export: digital flipbooks, PDF printable stories, and MP3 audio",
+      "Customer personalization engine for child names, pets, and milestone themes",
+      "Analytics dashboard tracking story opens, reads, and repeat purchase rates"
+    ],
     "stats": [],
     "image": "/images/projects/kathakar.webp"
   },
@@ -62,6 +80,15 @@
     "how": "The platform offers scenario-based 'war-room missions' where users must design scalable architectures or AI pipelines. It uses MDX for rich content delivery and interactive components for architecture diagramming and code execution.",
     "why": "There is a gap between theoretical knowledge and practical application in system design and AI. AlgoReason provides a hands-on, scenario-driven approach to bridge this gap for mid-to-senior engineers.",
     "whoFor": "Software engineers preparing for technical interviews, transitioning to AI roles, or looking to level up their system architecture skills.",
+    "challenge": "System design resources are often passive blogs or static diagrams, making it hard for engineers to evaluate trade-offs or test architecture decisions under simulated constraints.",
+    "solution": "Engineered interactive 'War-Room Missions' featuring dynamic scenario simulators, trade-off evaluation matrix tools, and structured feedback algorithms.",
+    "features": [
+      "War-Room Missions covering high-pressure production system scenarios",
+      "Interactive system architecture diagramming and component trade-off matrices",
+      "Dual-lens evaluation: cost-efficiency vs. reliability & performance benchmarking",
+      "Structured practice modules covering LLM routing, vector search, and distributed queues",
+      "Dark-mode optimized reader UI built with Nuxt Content and custom MDX embeds"
+    ],
     "stats": [],
     "image": "/images/projects/algoreason.webp"
   },
@@ -84,6 +111,15 @@
     "how": "It provides a centralized dashboard to track customer measurements, manage order workflows, schedule fittings, and handle invoicing, all backed by a robust PostgreSQL database.",
     "why": "Many independent tailors still rely on paper notebooks and fragmented tools, leading to lost measurements and inefficient workflows. Sew Master digitizes and streamlines their entire operation.",
     "whoFor": "Independent tailors, boutique clothing designers, and alteration shops looking to modernize their business management.",
+    "challenge": "Tailoring involves highly customized measurement profiles (30+ body metrics per garment) and non-linear fitting schedules that standard retail POS systems cannot handle.",
+    "solution": "Architected a flexible custom schema supporting dynamic garment measurement templates, visual fitting status Kanban boards, and multi-stage order tracking.",
+    "features": [
+      "Comprehensive measurement profile vault supporting 30+ body metrics per client",
+      "Visual order Kanban pipeline: Consultation -> Fitting 1 -> Fitting 2 -> Delivered",
+      "Digital customer receipt generation with SMS / WhatsApp status updates",
+      "Inventory tracking for fabric rolls, linings, zippers, and trims",
+      "Mobile-friendly interface tailored for quick tablet entry on shop floors"
+    ],
     "stats": [],
     "image": "/images/projects/sew-master.webp"
   },
@@ -106,6 +142,15 @@
     "how": "Users paste a link to a Reel, TikTok, or Short. The app downloads the audio/video, transcribes it, and uses LLMs to parse the unstructured content into structured formats like step-by-step recipes, categorized grocery lists, or interactive maps.",
     "why": "Short-form video is great for discovery but terrible for utility. It's hard to follow a recipe or save travel recommendations from a fast-paced video. ReelStack bridges the gap between inspiration and action.",
     "whoFor": "Foodies, travelers, and DIY enthusiasts who frequently save videos for later but struggle to extract the actual information from them.",
+    "challenge": "Social video transcripts are noisy, fast-paced, and often missing measurements or precise location names.",
+    "solution": "Built an asynchronous extraction pipeline combining audio Whisper transcription, computer vision keyframe inspection, and structured JSON LLM schema enforcement.",
+    "features": [
+      "One-click parsing for Instagram Reels, TikToks, and YouTube Shorts URLs",
+      "Structured Recipe Generator: ingredients grouped by aisle & step-by-step instructions",
+      "Travel Itinerary & Location Map builder with geo-coordinate pinpoints",
+      "Export directly to Notion, Apple Notes, or downloadable PDF lists",
+      "Searchable personal library of saved video summaries and collections"
+    ],
     "stats": [],
     "image": "/images/projects/reelstack.webp"
   },
@@ -128,6 +173,15 @@
     "how": "Parents input their child's name, interests, and desired story length/theme. The app uses fine-tuned LLMs to generate a soothing story, complete with optional AI-generated illustrations and calming background audio.",
     "why": "Bedtime routines can be stressful, and parents often run out of fresh stories. NapStories provides an endless supply of personalized, high-quality content designed specifically to help children wind down.",
     "whoFor": "Parents of young children (ages 3-8) looking to improve their bedtime routines with engaging, personalized content.",
+    "challenge": "Creating bedtime content requires strict pacing, soothing language, and guaranteed child-safe themes that avoid unexpected scary plot twists.",
+    "solution": "Implemented safety-constrained LLM story arc frameworks with built-in emotional arc smoothing and custom voice synthesis parameters for soothing audio playback.",
+    "features": [
+      "Custom story engine tailored to child name, favorite animals, and bed routines",
+      "Choose-your-own-adventure interactive bedtime stories with positive outcomes",
+      "Soothing AI narration with custom background lullaby soundscapes",
+      "Rhymes, riddles, and micro-stories for quick 5-minute wind-down routines",
+      "Printable storybook mode with illustrated chapter pages"
+    ],
     "stats": [],
     "image": "/images/projects/napstories.webp"
   }

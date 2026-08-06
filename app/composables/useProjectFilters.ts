@@ -20,6 +20,9 @@ export interface PortfolioProject {
   how?: string
   why?: string
   whoFor?: string
+  challenge?: string
+  solution?: string
+  features?: string[]
   stats?: { label: string; value: string }[]
 }
 
