@@ -4,7 +4,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { useProjectFilters } from '~/composables/useProjectFilters'
 import ProjectPage from './ProjectPage.vue'
 
-const { projects } = useProjectFilters()
+const { featuredProjects: projects } = useProjectFilters()
 const pageCount = computed(() => projects.length)
 
 const rootEl = ref<HTMLElement | null>(null)
@@ -95,8 +95,8 @@ onUnmounted(() => {
     <!-- Section Header -->
     <div class="mx-auto flex w-full max-w-6xl items-end justify-between gap-4 pb-1 pt-10 sm:pt-14 md:pb-4 md:pt-16">
       <div>
-        <p class="mb-0.5 text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">Selected work</p>
-        <h2 class="text-base font-bold tracking-tight text-white sm:text-2xl md:text-3xl">Six products — flip through</h2>
+        <p class="mb-0.5 text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">Flagship work</p>
+        <h2 class="text-base font-bold tracking-tight text-white sm:text-2xl md:text-3xl">3 Flagship Engineering Case Studies</h2>
       </div>
 
       <!-- Counter & Page Nav Controls -->
@@ -121,10 +121,6 @@ onUnmounted(() => {
             <ChevronRight class="h-4 w-4" />
           </button>
         </div>
-
-        <p class="font-mono text-base font-bold tabular-nums text-white sm:text-2xl">
-          {{ String(activePage + 1).padStart(2, '0') }}<span class="text-slate-600"> / {{ String(pageCount).padStart(2, '0') }}</span>
-        </p>
       </div>
     </div>
 

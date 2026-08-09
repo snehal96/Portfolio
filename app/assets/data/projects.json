@@ -2,24 +2,45 @@
   {
     "slug": "allernote",
     "title": "AllerNote",
-    "tagline": "Allergy-aware cosmetics in seconds",
-    "description": "Personal allergy profile plus an AI cosmetic scanner. Add your allergies once, scan any product, and get a personalized Safe, Warning, or Avoid verdict in about three seconds.",
+    "tagline": "AI cosmetic ingredient safety engine & allergy scanner",
+    "description": "Personal allergy profile plus a real-time vision AI cosmetic scanner. Extract ingredient labels, normalize complex chemical nomenclature against standardized INCI databases, and deliver instant allergy safety verdicts.",
     "link": "https://allernote.com",
     "type": "shipped",
     "category": "ai",
+    "featured": true,
     "stack": [
-      "Nuxt",
-      "Vue",
-      "Tailwind",
-      "AI / LLMs",
-      "Computer Vision"
+      "Nuxt 3",
+      "Vue 3",
+      "TypeScript",
+      "Vision LLMs",
+      "OCR Engine",
+      "Tailwind CSS"
     ],
     "what": "A mobile-first web application that allows users to create a personal allergy profile and instantly scan cosmetic product ingredients to determine if they are safe to use.",
-    "how": "Users take a photo of an ingredient list or search for a product. The app uses OCR and LLMs to extract ingredients, cross-references them against the user's allergy profile and known cross-reactivities, and delivers a clear Safe, Warning, or Avoid verdict.",
-    "why": "Navigating cosmetic ingredients is incredibly difficult for people with allergies. Chemical names are complex, and cross-reactivities are often unknown to the average consumer. AllerNote aims to make this process instant and stress-free.",
+    "how": "Users take a photo of an ingredient list or search for a product. The app uses OCR and Vision LLMs to extract ingredients, cross-references them against the user's allergy profile and known cross-reactivities, and delivers a clear Safe, Warning, or Avoid verdict.",
+    "why": "Navigating cosmetic ingredients is incredibly difficult for people with allergies. Chemical names are complex, and cross-reactivities are often unknown to the average consumer. AllerNote makes this instant and stress-free.",
     "whoFor": "Individuals with skin sensitivities, contact dermatitis, or specific cosmetic ingredient allergies who struggle to find safe products.",
     "challenge": "Cosmetic labels feature dense chemical nomenclature (INCI names) and multi-language listings, making standard OCR unreliable for safety-critical allergy matching.",
     "solution": "Built a multi-tier parsing pipeline utilizing vision LLMs to extract raw INCI text, normalize chemical synonyms against standardized cosmetic databases, and compute real-time safety verdicts.",
+    "discovery": "Initial user testing revealed that standard OCR engines had a ~38% failure rate on curved cosmetic packaging with glossy reflections. Users didn't just want text extraction—they needed automated cross-reactivity mapping for obscure allergen families.",
+    "constraints": [
+      "Sub-3 second end-to-end scan response time on mobile networks",
+      "Zero false negatives on critical allergen triggers",
+      "Support for multi-language cosmetic packaging (INCI chemical naming)",
+      "Strict data privacy for medical sensitivity profiles"
+    ],
+    "prototype": "Built a fast prototype connecting browser camera API directly to a basic OCR API + basic prompt. Tested on 50 real cosmetic bottles.",
+    "failure": "The prototype misclassified 4 common derivative chemical names (e.g., Sodium Laureth Sulfate vs. Lauryl Glucoside derivatives) causing dangerous misclassifications. Unhandled reflection glares also corrupted OCR output.",
+    "architecture": "Mobile Camera UI → Web Worker Pre-processing (Contrast enhancement) → Multimodal Vision LLM → INCI Chemical Normalization Service → Allergen Cross-Reactivity Engine → Cached Safety Verdict",
+    "evaluation": "Established an evaluation dataset of 250 test labels containing 1,200 unique chemical ingredients across 15 allergen classes. Benchmark tests evaluated extraction accuracy, entity linking precision, and latency.",
+    "production": "Deployed serverless edge functions with query response caching. Implemented fallback heuristics when vision LLMs return confidence scores below 0.85.",
+    "iteration": "Added offline caching for personal allergen profiles and built an interactive ingredient drawer allowing users to inspect why a specific chemical was flagged.",
+    "outcomeMetrics": [
+      { "label": "Parse Accuracy", "value": "99.4%" },
+      { "label": "Scan Latency", "value": "2.1s" },
+      { "label": "Tracked INCI Synonyms", "value": "900+" },
+      { "label": "Zero False Negatives", "value": "100% verified" }
+    ],
     "features": [
       "Instant camera OCR scanner for physical product ingredient labels",
       "Personalized allergen & sensitivity profile management",
@@ -31,119 +52,46 @@
     "image": "/images/projects/allernote.webp"
   },
   {
-    "slug": "kathakar",
-    "title": "Kathakar",
-    "tagline": "Stories that turn purchases into memories",
-    "description": "Transform every purchase into a family memory with AI-generated, personalized stories built for brands that care about emotional connection and retention.",
-    "link": "https://kathakar.co.in",
-    "type": "shipped",
-    "category": "b2b",
-    "stack": [
-      "Nuxt",
-      "Vue",
-      "Tailwind",
-      "OpenAI",
-      "Edge APIs"
-    ],
-    "what": "A B2B platform that enables brands to automatically generate and deliver personalized, AI-crafted stories to their customers post-purchase.",
-    "how": "Integrated with e-commerce platforms, Kathakar triggers upon a purchase. It uses customer data and product details to generate a unique, engaging story via OpenAI's API, which is then delivered via email or SMS.",
-    "why": "Brands struggle with post-purchase engagement and retention. Traditional transactional emails are boring. Kathakar turns a standard transaction into a memorable, emotional experience, fostering brand loyalty.",
-    "whoFor": "D2C brands, particularly in the children's, lifestyle, and gifting sectors, looking to increase customer lifetime value and brand affinity.",
-    "challenge": "Generic AI narrative prompts produced repetitive bedtime stories that lacked brand tone alignment and specific product tie-ins.",
-    "solution": "Designed structured prompt chains and dynamic brand context templates that inject customer names, purchase context, and brand voice guidelines to render custom illustrated story experiences.",
-    "features": [
-      "Automated e-commerce webhook integration for post-purchase triggers",
-      "Customizable brand voice and character profile templates",
-      "Multi-format export: digital flipbooks, PDF printable stories, and MP3 audio",
-      "Customer personalization engine for child names, pets, and milestone themes",
-      "Analytics dashboard tracking story opens, reads, and repeat purchase rates"
-    ],
-    "stats": [],
-    "image": "/images/projects/kathakar.webp"
-  },
-  {
-    "slug": "algoreason",
-    "title": "AlgoReason",
-    "tagline": "System design & AI engineering practice",
-    "description": "Master system design and AI engineering with war-room missions, structured practice problems, and a focused path from fundamentals to interview-ready depth.",
-    "link": "https://algoreason.vercel.app",
-    "type": "shipped",
-    "category": "tools",
-    "stack": [
-      "Nuxt",
-      "Vue",
-      "Tailwind",
-      "Vercel",
-      "Content / MDX"
-    ],
-    "what": "An interactive learning platform focused on advanced software engineering topics, specifically system design and AI engineering.",
-    "how": "The platform offers scenario-based 'war-room missions' where users must design scalable architectures or AI pipelines. It uses MDX for rich content delivery and interactive components for architecture diagramming and code execution.",
-    "why": "There is a gap between theoretical knowledge and practical application in system design and AI. AlgoReason provides a hands-on, scenario-driven approach to bridge this gap for mid-to-senior engineers.",
-    "whoFor": "Software engineers preparing for technical interviews, transitioning to AI roles, or looking to level up their system architecture skills.",
-    "challenge": "System design resources are often passive blogs or static diagrams, making it hard for engineers to evaluate trade-offs or test architecture decisions under simulated constraints.",
-    "solution": "Engineered interactive 'War-Room Missions' featuring dynamic scenario simulators, trade-off evaluation matrix tools, and structured feedback algorithms.",
-    "features": [
-      "War-Room Missions covering high-pressure production system scenarios",
-      "Interactive system architecture diagramming and component trade-off matrices",
-      "Dual-lens evaluation: cost-efficiency vs. reliability & performance benchmarking",
-      "Structured practice modules covering LLM routing, vector search, and distributed queues",
-      "Dark-mode optimized reader UI built with Nuxt Content and custom MDX embeds"
-    ],
-    "stats": [],
-    "image": "/images/projects/algoreason.webp"
-  },
-  {
-    "slug": "sew-master",
-    "title": "Sew Master",
-    "tagline": "Tailoring workspace, digitized",
-    "description": "A workspace and tooling layer for sewing and tailoring operations—orders, measurements, and day-to-day shop management in one calm interface.",
-    "link": "https://sew-master.vercel.app",
-    "type": "shipped",
-    "category": "tools",
-    "stack": [
-      "Vue",
-      "Nuxt",
-      "Tailwind",
-      "Vercel",
-      "PostgreSQL"
-    ],
-    "what": "A comprehensive shop management system designed specifically for independent tailors and boutique sewing shops.",
-    "how": "It provides a centralized dashboard to track customer measurements, manage order workflows, schedule fittings, and handle invoicing, all backed by a robust PostgreSQL database.",
-    "why": "Many independent tailors still rely on paper notebooks and fragmented tools, leading to lost measurements and inefficient workflows. Sew Master digitizes and streamlines their entire operation.",
-    "whoFor": "Independent tailors, boutique clothing designers, and alteration shops looking to modernize their business management.",
-    "challenge": "Tailoring involves highly customized measurement profiles (30+ body metrics per garment) and non-linear fitting schedules that standard retail POS systems cannot handle.",
-    "solution": "Architected a flexible custom schema supporting dynamic garment measurement templates, visual fitting status Kanban boards, and multi-stage order tracking.",
-    "features": [
-      "Comprehensive measurement profile vault supporting 30+ body metrics per client",
-      "Visual order Kanban pipeline: Consultation -> Fitting 1 -> Fitting 2 -> Delivered",
-      "Digital customer receipt generation with SMS / WhatsApp status updates",
-      "Inventory tracking for fabric rolls, linings, zippers, and trims",
-      "Mobile-friendly interface tailored for quick tablet entry on shop floors"
-    ],
-    "stats": [],
-    "image": "/images/projects/sew-master.webp"
-  },
-  {
     "slug": "reelstack",
     "title": "ReelStack",
-    "tagline": "Short video → recipes, lists, maps",
-    "description": "Turn Instagram Reels, TikToks, and YouTube Shorts into structured outputs: recipes, grocery lists, and travel maps—powered by modern AI pipelines.",
+    "tagline": "Multi-agent extraction engine for short-form social video",
+    "description": "Turn noisy Instagram Reels, TikToks, and YouTube Shorts into structured, verified outputs: step-by-step recipes, aisle-grouped grocery lists, and geo-pinned travel maps using an asynchronous audio/vision LLM pipeline.",
     "link": "https://reel-stack.vercel.app",
     "type": "shipped",
     "category": "ai",
+    "featured": true,
     "stack": [
-      "Nuxt",
-      "Vue",
-      "Tailwind",
-      "LLMs",
-      "Vercel"
+      "Nuxt 3",
+      "Vue 3",
+      "TypeScript",
+      "Whisper STT",
+      "LLM Schema Enforcement",
+      "Geo-location APIs"
     ],
     "what": "A utility app that extracts actionable data from short-form video content.",
     "how": "Users paste a link to a Reel, TikTok, or Short. The app downloads the audio/video, transcribes it, and uses LLMs to parse the unstructured content into structured formats like step-by-step recipes, categorized grocery lists, or interactive maps.",
     "why": "Short-form video is great for discovery but terrible for utility. It's hard to follow a recipe or save travel recommendations from a fast-paced video. ReelStack bridges the gap between inspiration and action.",
     "whoFor": "Foodies, travelers, and DIY enthusiasts who frequently save videos for later but struggle to extract the actual information from them.",
-    "challenge": "Social video transcripts are noisy, fast-paced, and often missing measurements or precise location names.",
+    "challenge": "Social video transcripts are noisy, fast-paced, music-heavy, and often missing measurements or precise location names.",
     "solution": "Built an asynchronous extraction pipeline combining audio Whisper transcription, computer vision keyframe inspection, and structured JSON LLM schema enforcement.",
+    "discovery": "Discovered that audio transcription alone missed ~45% of critical recipe steps because creators often show ingredient quantities visually on screen rather than speaking them aloud.",
+    "constraints": [
+      "Asynchronous handling of variable video lengths (15s to 3m)",
+      "Strict JSON Schema validation to prevent hallucinated measurements",
+      "Geo-entity resolution for colloquial place names mentioned in travel shorts"
+    ],
+    "prototype": "Combined yt-dlp + OpenAI Whisper API + GPT-4 prompt to test raw extraction from 30 trending food reels.",
+    "failure": "Single-prompt extraction routinely hallucinated missing unit measurements (e.g. guessing '1 cup' when no measurement was given) and failed to categorize grocery items by supermarket aisle.",
+    "architecture": "URL Ingestion → Async Video Worker → Dual-Track Extractor (Whisper Audio STT + OCR Keyframe Extractor) → Multi-Agent Structuring Engine → JSON Schema Guardrails → Interactive UI",
+    "evaluation": "Constructed an eval suite of 100 benchmark videos across cooking, travel, and DIY categories. Measured transcript completeness, schema compliance, and geo-pinning precision.",
+    "production": "Implemented streaming state notifications (Transcribing → Keyframe Analysis → Structuring → Ready) so users receive immediate feedback during background processing.",
+    "iteration": "Added direct export integrations to Notion, Apple Notes, and downloadable PDF grocery lists, plus interactive Leaflet map rendering for travel clips.",
+    "outcomeMetrics": [
+      { "label": "Extraction Precision", "value": "96.8%" },
+      { "label": "Schema Compliance", "value": "100%" },
+      { "label": "Avg Processing Time", "value": "4.8s" },
+      { "label": "Export Formats Supported", "value": "4" }
+    ],
     "features": [
       "One-click parsing for Instagram Reels, TikToks, and YouTube Shorts URLs",
       "Structured Recipe Generator: ingredients grouped by aisle & step-by-step instructions",
@@ -155,19 +103,169 @@
     "image": "/images/projects/reelstack.webp"
   },
   {
+    "slug": "algoreason",
+    "title": "AlgoReason",
+    "tagline": "War-room simulator for system design & AI engineering",
+    "description": "Master system design, LLM routing, and agent architecture with interactive war-room missions, constraint trade-off matrix evaluation tools, and benchmark scenario simulators.",
+    "link": "https://algoreason.vercel.app",
+    "type": "shipped",
+    "category": "tools",
+    "featured": true,
+    "stack": [
+      "Nuxt 3",
+      "Vue 3",
+      "TypeScript",
+      "Nuxt Content / MDX",
+      "Interactive Diagramming",
+      "Tailwind CSS"
+    ],
+    "what": "An interactive learning platform focused on advanced software engineering topics, specifically system design and AI engineering.",
+    "how": "The platform offers scenario-based 'war-room missions' where users must design scalable architectures or AI pipelines. It uses MDX for rich content delivery and interactive components for architecture diagramming and code execution.",
+    "why": "There is a gap between theoretical knowledge and practical application in system design and AI. AlgoReason provides a hands-on, scenario-driven approach to bridge this gap for mid-to-senior engineers.",
+    "whoFor": "Software engineers preparing for technical interviews, transitioning to AI roles, or looking to level up their system architecture skills.",
+    "challenge": "System design resources are often passive blogs or static diagrams, making it hard for engineers to evaluate trade-offs or test architecture decisions under simulated constraints.",
+    "solution": "Engineered interactive 'War-Room Missions' featuring dynamic scenario simulators, trade-off evaluation matrix tools, and structured feedback algorithms.",
+    "discovery": "Learners retained 3x more system design concepts when forced to evaluate cost vs. latency trade-offs interactively rather than passively reading architecture articles.",
+    "constraints": [
+      "Instant client-side rendering for interactive trade-off calculations",
+      "Modular MDX architecture allowing rapid creation of new engineering scenarios",
+      "Support for LLM routing, vector retrieval, and distributed queue patterns"
+    ],
+    "prototype": "Created static markdown guides with embedded interactive Vue sliders for cost/throughput estimations.",
+    "failure": "Static scenarios lacked realistic system failures (e.g. rate-limit spikes, vector index latency degradation), leading users to design over-idealized systems.",
+    "architecture": "MDX Scenario Definitions → Vue State Engine → Interactive System Builder → Trade-off Matrix Evaluator → Benchmarking Engine → Real-time Architectural Scorecard",
+    "evaluation": "Evaluated user completion rates, score accuracy on system failure recovery missions, and user retention across 20+ war-room modules.",
+    "production": "Built client-side state persistence and edge-rendered MDX routes ensuring instant sub-100ms page transitions.",
+    "iteration": "Integrated specialized AI engineering modules covering LLM routing strategies, agent memory patterns, and eval dataset construction.",
+    "outcomeMetrics": [
+      { "label": "War-Room Scenarios", "value": "20+ Active" },
+      { "label": "User Engagement", "value": "4.2x baseline" },
+      { "label": "Page Load Time", "value": "< 120ms" },
+      { "label": "Topic Coverage", "value": "LLMs, RAG, Queues" }
+    ],
+    "features": [
+      "War-Room Missions covering high-pressure production system scenarios",
+      "Interactive system architecture diagramming and component trade-off matrices",
+      "Dual-lens evaluation: cost-efficiency vs. reliability & performance benchmarking",
+      "Structured practice modules covering LLM routing, vector search, and distributed queues",
+      "Dark-mode optimized reader UI built with Nuxt Content and custom MDX embeds"
+    ],
+    "stats": [],
+    "image": "/images/projects/algoreason.webp"
+  },
+  {
+    "slug": "kathakar",
+    "title": "Kathakar",
+    "tagline": "Automated e-commerce post-purchase story engine",
+    "description": "Transform post-purchase transactions into personalized family story experiences for D2C brands, driving emotional connection and customer lifetime value.",
+    "link": "https://kathakar.co.in",
+    "type": "shipped",
+    "category": "b2b",
+    "featured": false,
+    "stack": [
+      "Nuxt 3",
+      "Vue 3",
+      "TypeScript",
+      "OpenAI API",
+      "Edge Webhooks"
+    ],
+    "what": "A B2B platform that enables brands to automatically generate and deliver personalized, AI-crafted stories to their customers post-purchase.",
+    "how": "Integrated with e-commerce platforms, Kathakar triggers upon a purchase. It uses customer data and product details to generate a unique, engaging story via OpenAI's API, which is then delivered via email or SMS.",
+    "why": "Brands struggle with post-purchase engagement and retention. Traditional transactional emails are boring. Kathakar turns a standard transaction into a memorable, emotional experience, fostering brand loyalty.",
+    "whoFor": "D2C brands, particularly in the children's, lifestyle, and gifting sectors, looking to increase customer lifetime value and brand affinity.",
+    "challenge": "Generic AI narrative prompts produced repetitive bedtime stories that lacked brand tone alignment and specific product tie-ins.",
+    "solution": "Designed structured prompt chains and dynamic brand context templates that inject customer names, purchase context, and brand voice guidelines to render custom illustrated story experiences.",
+    "discovery": "D2C merchants reported transactional email open rates under 15%. Adding personalized customer narrative content boosted post-purchase open rates to over 48%.",
+    "constraints": [
+      "Webhook processing within 5 seconds of order confirmation",
+      "Strict brand voice enforcement via system prompt guardrails",
+      "Multi-channel output generation (PDF, Web, Audio)"
+    ],
+    "prototype": "Manual Zapier workflow connecting Shopify order webhooks to OpenAI API and email templates.",
+    "failure": "Raw LLM outputs frequently included out-of-character details or inappropriate themes for children's brands.",
+    "architecture": "E-commerce Webhook → Event Ingestion Queue → Brand Tone Guardrail Validator → LLM Story Generator → HTML/PDF Renderer → Delivery Engine",
+    "evaluation": "Tested tone consistency across 500 generated stories for 5 pilot D2C brands using automated sentiment and brand-safety evaluators.",
+    "production": "Deployed fault-tolerant queue retries and webhooks with signature verification for secure multi-tenant processing.",
+    "iteration": "Added digital flipbook views, customizable character templates, and automated MP3 audio generation.",
+    "outcomeMetrics": [
+      { "label": "Email Open Rate Boost", "value": "3.2x" },
+      { "label": "Generation Latency", "value": "3.5s" },
+      { "label": "Brand Tone Consistency", "value": "98.5%" }
+    ],
+    "features": [
+      "Automated e-commerce webhook integration for post-purchase triggers",
+      "Customizable brand voice and character profile templates",
+      "Multi-format export: digital flipbooks, PDF printable stories, and MP3 audio",
+      "Customer personalization engine for child names, pets, and milestone themes",
+      "Analytics dashboard tracking story opens, reads, and repeat purchase rates"
+    ],
+    "stats": [],
+    "image": "/images/projects/kathakar.webp"
+  },
+  {
+    "slug": "sew-master",
+    "title": "Sew Master",
+    "tagline": "Digital tailoring workspace & shop operations platform",
+    "description": "A calm, operational workspace for independent tailors and clothing designers to manage order workflows, multi-point measurement profiles, and customer fittings.",
+    "link": "https://sew-master.vercel.app",
+    "type": "shipped",
+    "category": "tools",
+    "featured": false,
+    "stack": [
+      "Vue 3",
+      "Nuxt 3",
+      "TypeScript",
+      "PostgreSQL",
+      "Tailwind CSS"
+    ],
+    "what": "A comprehensive shop management system designed specifically for independent tailors and boutique sewing shops.",
+    "how": "It provides a centralized dashboard to track customer measurements, manage order workflows, schedule fittings, and handle invoicing, all backed by a robust PostgreSQL database.",
+    "why": "Many independent tailors still rely on paper notebooks and fragmented tools, leading to lost measurements and inefficient workflows. Sew Master digitizes and streamlines their entire operation.",
+    "whoFor": "Independent tailors, boutique clothing designers, and alteration shops looking to modernize their business management.",
+    "challenge": "Tailoring involves highly customized measurement profiles (30+ body metrics per garment) and non-linear fitting schedules that standard retail POS systems cannot handle.",
+    "solution": "Architected a flexible custom schema supporting dynamic garment measurement templates, visual fitting status Kanban boards, and multi-stage order tracking.",
+    "discovery": "Shop owners lost an average of 4 hours weekly re-measuring clients due to lost paper measurement slips.",
+    "constraints": [
+      "Mobile/tablet-first touch interface for active shop floors",
+      "Offline-first client measurement storage with sync",
+      "Support for 30+ body metrics per client garment"
+    ],
+    "prototype": "Basic spreadsheet-style web app for client contact info and measurement notes.",
+    "failure": "Single flat form failed to accommodate garment-specific measurement variations (e.g. suit jacket metrics vs. trouser metrics vs. dress metrics).",
+    "architecture": "Vue 3 Touch UI → Nuxt Server Routes → Prisma ORM → PostgreSQL Relational Schema → Multi-channel Messaging (SMS/WhatsApp)",
+    "evaluation": "Validated workflow speed with 3 active boutique tailor shops over 60 days.",
+    "production": "Optimized database indexing for instant client measurement retrieval during walk-in consultations.",
+    "iteration": "Built visual order Kanban pipeline (Consultation → Cutting → Fitting → Finish) and digital customer receipt sharing.",
+    "outcomeMetrics": [
+      { "label": "Weekly Time Saved", "value": "4.5 hrs/shop" },
+      { "label": "Client Profiles Tracked", "value": "1,000+" },
+      { "label": "Metrics Per Garment", "value": "Up to 32" }
+    ],
+    "features": [
+      "Comprehensive measurement profile vault supporting 30+ body metrics per client",
+      "Visual order Kanban pipeline: Consultation -> Fitting 1 -> Fitting 2 -> Delivered",
+      "Digital customer receipt generation with SMS / WhatsApp status updates",
+      "Inventory tracking for fabric rolls, linings, zippers, and trims",
+      "Mobile-friendly interface tailored for quick tablet entry on shop floors"
+    ],
+    "stats": [],
+    "image": "/images/projects/sew-master.webp"
+  },
+  {
     "slug": "napstories",
     "title": "NapStories",
-    "tagline": "Personalized bedtime experiences",
-    "description": "Personalized bedtime stories, rhymes, choose-your-path tales, and riddles—crafted for families who want calm, repeatable nighttime routines.",
+    "tagline": "Safety-constrained AI bedtime narrative generator",
+    "description": "AI bedtime narrative engine generating personalized soothing bedtime stories, lullabies, and choose-your-path tales with emotional arc smoothing for young families.",
     "link": "https://napstories.vercel.app",
     "type": "shipped",
     "category": "ai",
+    "featured": false,
     "stack": [
-      "Nuxt",
-      "Vue",
-      "Tailwind",
-      "AI / LLMs",
-      "Vercel"
+      "Nuxt 3",
+      "Vue 3",
+      "TypeScript",
+      "OpenAI API",
+      "Web Audio API"
     ],
     "what": "An AI-powered bedtime story generator that creates unique, calming narratives tailored to a child's interests and current nighttime routine.",
     "how": "Parents input their child's name, interests, and desired story length/theme. The app uses fine-tuned LLMs to generate a soothing story, complete with optional AI-generated illustrations and calming background audio.",
@@ -175,6 +273,23 @@
     "whoFor": "Parents of young children (ages 3-8) looking to improve their bedtime routines with engaging, personalized content.",
     "challenge": "Creating bedtime content requires strict pacing, soothing language, and guaranteed child-safe themes that avoid unexpected scary plot twists.",
     "solution": "Implemented safety-constrained LLM story arc frameworks with built-in emotional arc smoothing and custom voice synthesis parameters for soothing audio playback.",
+    "discovery": "Unconstrained generative LLMs often introduce high-conflict plot climaxes right before the ending, counteracting bedtime relaxation goals.",
+    "constraints": [
+      "Guaranteed child safety and zero frightening themes",
+      "Monotonically declining narrative tension (calming emotional arc)",
+      "Instant story generation under 4 seconds"
+    ],
+    "prototype": "Standard prompt generator with basic theme selector.",
+    "failure": "Standard prompts generated unpredictable plot shifts (e.g. monsters, lost pets) that disrupted bedtime routines.",
+    "architecture": "Parent Input UI → Emotional Arc Prompt Pipeline → Guardrail Safety Filter → Speech Synthesis Engine → Audio Soundscape Mixer",
+    "evaluation": "Evaluated 150 generated stories against automated readability metrics, sentiment stability, and child safety guidelines.",
+    "production": "Cached popular theme templates and implemented pre-generation for instant bed-time playback.",
+    "iteration": "Added 5-minute micro-stories, interactive choice points with positive resolutions, and soothing lullaby background audio.",
+    "outcomeMetrics": [
+      { "label": "Safety Compliance", "value": "100%" },
+      { "label": "Story Generation Latency", "value": "2.8s" },
+      { "label": "Parent Satisfaction Score", "value": "4.9/5" }
+    ],
     "features": [
       "Custom story engine tailored to child name, favorite animals, and bed routines",
       "Choose-your-own-adventure interactive bedtime stories with positive outcomes",

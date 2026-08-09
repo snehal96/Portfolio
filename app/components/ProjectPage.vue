@@ -114,8 +114,16 @@ onMounted(() => {
           {{ project.description }}
         </p>
 
+        <!-- Outcome Metrics (if outcomeMetrics exist) -->
+        <div v-if="project.outcomeMetrics && project.outcomeMetrics.length > 0" class="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
+          <div v-for="m in project.outcomeMetrics" :key="m.label" class="rounded-xl border border-sky-500/20 bg-sky-500/5 p-2 text-center">
+            <p class="text-xs font-extrabold text-sky-300 sm:text-sm">{{ m.value }}</p>
+            <p class="mt-0.5 text-[9px] uppercase tracking-wider text-slate-400 truncate">{{ m.label }}</p>
+          </div>
+        </div>
+
         <!-- Stats Cards (if stats exist) -->
-        <div v-if="project.stats && project.stats.length > 0" class="mt-2 grid grid-cols-3 gap-2 sm:gap-3">
+        <div v-else-if="project.stats && project.stats.length > 0" class="mt-2 grid grid-cols-3 gap-2 sm:gap-3">
           <div v-for="stat in project.stats.slice(0, 3)" :key="stat.label" class="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-2 text-center sm:p-3">
             <p class="text-sm font-bold text-white sm:text-lg md:text-xl">{{ stat.value }}</p>
             <p class="mt-0.5 text-[9px] uppercase tracking-wide text-slate-400 sm:text-[10px]">{{ stat.label }}</p>

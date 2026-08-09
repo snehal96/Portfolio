@@ -59,16 +59,23 @@ function goToSection(hash: string) {
 
         <nav class="hidden items-center gap-1 text-sm font-medium text-slate-300 md:flex">
           <button
-            v-for="link in sectionLinks"
-            :key="link.hash"
             type="button"
             class="rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.06] hover:text-white"
-            @click="goToSection(link.hash)"
+            @click="goToSection('#work')"
           >
-            {{ link.label }}
+            Work
           </button>
+          <NuxtLink to="/research" class="rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.06] hover:text-white">
+            Research
+          </NuxtLink>
+          <NuxtLink to="/writing" class="rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.06] hover:text-white">
+            Writing
+          </NuxtLink>
+          <NuxtLink to="/about" class="rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.06] hover:text-white">
+            About
+          </NuxtLink>
           <NuxtLink to="/projects" class="rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.06] hover:text-white">
-            Projects
+            Archive
           </NuxtLink>
         </nav>
 
@@ -105,16 +112,23 @@ function goToSection(hash: string) {
       >
         <div v-if="mobileOpen" class="flex flex-col border-t border-white/10 bg-[#080910]/95 px-5 py-4 backdrop-blur-2xl md:hidden">
           <button
-            v-for="link in sectionLinks"
-            :key="link.hash"
             type="button"
             class="border-b border-white/[0.06] py-3.5 text-left text-sm font-semibold text-slate-200 transition-colors active:text-sky-400"
-            @click="goToSection(link.hash)"
+            @click="goToSection('#work')"
           >
-            {{ link.label }}
+            Work
           </button>
+          <NuxtLink to="/research" class="border-b border-white/[0.06] py-3.5 text-sm font-semibold text-slate-200" @click="mobileOpen = false">
+            Research
+          </NuxtLink>
+          <NuxtLink to="/writing" class="border-b border-white/[0.06] py-3.5 text-sm font-semibold text-slate-200" @click="mobileOpen = false">
+            Writing
+          </NuxtLink>
+          <NuxtLink to="/about" class="border-b border-white/[0.06] py-3.5 text-sm font-semibold text-slate-200" @click="mobileOpen = false">
+            About
+          </NuxtLink>
           <NuxtLink to="/projects" class="border-b border-white/[0.06] py-3.5 text-sm font-semibold text-slate-200" @click="mobileOpen = false">
-            Projects
+            Archive
           </NuxtLink>
           <button
             type="button"

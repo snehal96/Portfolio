@@ -1,10 +1,10 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Snehal Maheshwari — Lead Software Engineer · AI-native web experiences',
+  title: 'Snehal Maheshwari — Lead Software Engineer · AI Product Engineer',
   description:
-    'Lead Software Engineer with 7+ years across e-commerce and fintech — Vue, Nuxt, React, TypeScript, and LLM pipelines. Surfaces serving ~5M requests/day, plus six shipped AI-native products.',
-  ogTitle: 'Snehal Maheshwari — Lead Software Engineer',
-  ogDescription: 'AI-native web experiences: Vue, Nuxt, TypeScript, and LLM pipelines people actually trust.',
+    'I build AI products at the intersection of frontend engineering, agent systems, and production reliability. Specializing in AI-native interfaces, evals, and context engineering.',
+  ogTitle: 'Snehal Maheshwari — AI Product Engineer',
+  ogDescription: 'I build AI-powered products from idea to production. Vue, Nuxt, React, agentic workflows, and LLM evaluation suites.',
   ogImage: '/og.webp',
   twitterCard: 'summary_large_image',
 })
@@ -12,10 +12,16 @@ useSeoMeta({
 
 <template>
   <div>
+    <StructuredData />
     <JourneyScrollJourney />
-    <ExperienceSection />
+    <BrandPillarsSection />
     <ProjectShowcase />
+    <LoopEngineeringSection />
+    <ResearchNotesPreview />
+    <ExperienceSection />
     <TechStack />
+    <EngineeringPrinciples />
+    <NowSection />
     <CtaSection />
   </div>
 </template>

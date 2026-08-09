@@ -156,8 +156,53 @@
             </div>
           </section>
 
+          <!-- FDE Case Study: Discovery & Initial Assumptions -->
+          <section v-if="project.discovery" class="space-y-3 p-6 rounded-2xl border border-sky-500/20 bg-sky-500/5">
+            <h2 class="text-xl font-bold text-sky-300 flex items-center gap-2">
+              <Search class="w-5 h-5" />
+              01. Discovery & Ambiguity
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">{{ project.discovery }}</p>
+          </section>
+
+          <!-- FDE Case Study: Constraints -->
+          <section v-if="project.constraints && project.constraints.length > 0" class="space-y-3 p-6 rounded-2xl border border-white/10 bg-white/[0.02]">
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <ShieldAlert class="w-5 h-5 text-amber-400" />
+              02. Technical & Product Constraints
+            </h2>
+            <ul class="grid gap-2">
+              <li v-for="c in project.constraints" :key="c" class="flex items-start gap-2.5 text-slate-300 text-xs sm:text-sm">
+                <span class="h-1.5 w-1.5 rounded-full bg-amber-400 mt-2 shrink-0" />
+                <span>{{ c }}</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- FDE Case Study: Prototype & Early Failures -->
+          <section v-if="project.prototype || project.failure" class="grid gap-4 sm:grid-cols-2">
+            <div v-if="project.prototype" class="p-5 rounded-xl border border-white/10 bg-white/[0.02] space-y-2">
+              <h3 class="text-sm font-bold text-slate-200 uppercase tracking-wider">03. Rapid Prototype</h3>
+              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">{{ project.prototype }}</p>
+            </div>
+            <div v-if="project.failure" class="p-5 rounded-xl border border-red-500/20 bg-red-500/5 space-y-2">
+              <h3 class="text-sm font-bold text-red-300 uppercase tracking-wider">04. What Broke & Failed</h3>
+              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">{{ project.failure }}</p>
+            </div>
+          </section>
+
           <!-- Technical Challenge & Solution -->
-          <section v-if="project.challenge || project.solution" class="space-y-6">
+          <section v-if="project.challenge || project.solution || project.architecture" class="space-y-6">
+            <div v-if="project.architecture" class="p-6 rounded-2xl border border-indigo-500/20 bg-indigo-500/5 space-y-3">
+              <h3 class="text-lg font-bold text-indigo-300 flex items-center gap-2">
+                <Cpu class="w-5 h-5" />
+                05. Production System Architecture
+              </h3>
+              <div class="p-4 rounded-xl border border-indigo-500/30 bg-black/60 font-mono text-xs text-indigo-200 leading-relaxed overflow-x-auto">
+                {{ project.architecture }}
+              </div>
+            </div>
+
             <div v-if="project.challenge" class="p-6 rounded-2xl border border-amber-500/20 bg-amber-500/5 space-y-2">
               <h3 class="text-lg font-bold text-amber-300 flex items-center gap-2">
                 <AlertCircle class="w-4 h-4" />
@@ -172,6 +217,24 @@
                 Architecture & Solution
               </h3>
               <p class="text-slate-300 text-sm leading-relaxed">{{ project.solution }}</p>
+            </div>
+          </section>
+
+          <!-- FDE Case Study: Evaluation, Production & Iteration -->
+          <section v-if="project.evaluation || project.production || project.iteration" class="space-y-4">
+            <div v-if="project.evaluation" class="p-5 rounded-xl border border-sky-500/20 bg-sky-500/5 space-y-2">
+              <h3 class="text-sm font-bold text-sky-300 uppercase tracking-wider">06. Evaluation & Benchmark Suite</h3>
+              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">{{ project.evaluation }}</p>
+            </div>
+
+            <div v-if="project.production" class="p-5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 space-y-2">
+              <h3 class="text-sm font-bold text-emerald-300 uppercase tracking-wider">07. Production Rollout & Tracing</h3>
+              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">{{ project.production }}</p>
+            </div>
+
+            <div v-if="project.iteration" class="p-5 rounded-xl border border-indigo-500/20 bg-indigo-500/5 space-y-2">
+              <h3 class="text-sm font-bold text-indigo-300 uppercase tracking-wider">08. User Feedback & Continuous Iteration</h3>
+              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">{{ project.iteration }}</p>
             </div>
           </section>
 
@@ -329,6 +392,8 @@ import {
   Zap,
   Maximize2,
   X,
+  Search,
+  ShieldAlert,
   ChevronLeft,
   ChevronRight
 } from 'lucide-vue-next'

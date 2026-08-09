@@ -39,8 +39,7 @@ onUnmounted(() => ctx?.revert())
         <span class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">worth shipping.</span>
       </h2>
       <p class="mx-auto mt-6 max-w-xl text-base text-slate-400 sm:text-lg">
-        Tell me about your product, timeline, and constraints. I partner on Nuxt/Vue builds, AI feature
-        design, and full-stack delivery — remote-first.
+        Interested in collaborating on AI product engineering, agentic systems, or production web platforms? Let's connect.
       </p>
 
       <div class="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
